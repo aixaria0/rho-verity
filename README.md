@@ -4,6 +4,10 @@
 
 **A semantic conformance laboratory for concurrent systems.**
 
+[**Launch Rho Verity**](https://sunaria.si/rho-verity/) · [Reference evidence](https://github.com/aixaria0/rho-verity/actions/workflows/evidence.yml) · [Formal evidence](https://github.com/aixaria0/rho-verity/actions/workflows/formal.yml) · [Apache-2.0](LICENSE)
+
+[![Reference evidence](https://github.com/aixaria0/rho-verity/actions/workflows/evidence.yml/badge.svg)](https://github.com/aixaria0/rho-verity/actions/workflows/evidence.yml) [![Formal evidence](https://github.com/aixaria0/rho-verity/actions/workflows/formal.yml/badge.svg)](https://github.com/aixaria0/rho-verity/actions/workflows/formal.yml)
+
 `REFERENCE MODEL  ·  EVIDENCE ATLAS  ·  FORMAL BOUNDARIES  ·  REPRODUCIBLE AUDIT`
 
 **Created and directed by [Aria Fani](https://github.com/aixaria0)** — independent systems architect and RhoVision contributor.
