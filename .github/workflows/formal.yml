@@ -33,3 +33,19 @@ jobs:
           test "$(grep -c "^theorem " formal/Guard.lean)" -eq 20
           test "$(grep -c "^#print axioms " formal/Guard.lean)" -eq 20
           test "$(grep -c -E "does not depend on any axioms|depends on axioms:" "$RUNNER_TEMP/formal.log")" -eq 20
+          python3 - "$RUNNER_TEMP/formal.log" <<'PYVERIFY'
+          import re,sys
+          from pathlib import Path
+          expected=set(re.findall(r'^#print axioms (\S+)$',Path('formal/Guard.lean').read_text(),re.M))
+          audit={}
+          for line in Path(sys.argv[1]).read_text().splitlines():
+              m=re.fullmatch(r"'([^']+)' (does not depend on any axioms|depends on axioms: \[([^]]*)\])",line.strip())
+              if not m: continue
+              name=m[1]
+              if name in audit: raise SystemExit('duplicate proof report: '+name)
+              axioms=set(a.strip() for a in (m[3] or '').split(',') if a.strip())
+              if not axioms <= {'propext','Quot.sound','Classical.choice'}: raise SystemExit('unexpected axiom: '+name+' '+str(axioms))
+              audit[name]=axioms
+          if set(audit)!=expected or len(audit)!=20: raise SystemExit('missing or surplus proof reports')
+          print('20 exact theorem axiom reports checked; standard kernel axioms only')
+          PYVERIFY

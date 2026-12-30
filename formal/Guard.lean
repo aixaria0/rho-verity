@@ -169,12 +169,12 @@ theorem telemetry_can_change_trace_not_verdict (policy : CapturePolicy)
 theorem historical_policy_distinction (site : Site) :
     decide .legacyWitness site (.capturedEquality true) ≠
     decide .corrected site (.capturedEquality true) := by
-  decide
+  cases site <;> decide
 
 theorem flag_selection_counterexample (site : Site) :
     (flagSelected site (.capturedEquality true) false).decision ≠
     (flagSelected site (.capturedEquality true) true).decision := by
-  decide
+  cases site <;> decide
 
 theorem flag_selection_not_noninterfering :
     ¬ ∀ (site : Site) (input : Guard) (a b : Bool),

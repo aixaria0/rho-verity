@@ -36,4 +36,4 @@ Source attribution is required when incorporating external findings. Link origin
 
 Critique claims and behavior, not individuals. Conflicts of interest should be stated, and evidence should remain reviewable regardless of who submitted it. A correct counterexample is welcome even when it challenges this project's preferred reference or implementation.
 
-Until a specific license and release scope are selected, the private repository is not an invitation to redistribute its content.
+Rho Verity is licensed under Apache-2.0; preserve attribution and applicable notices when redistributing.
