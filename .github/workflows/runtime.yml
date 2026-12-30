@@ -20,7 +20,7 @@ jobs:
             toolchain: '1.95.0'
           - id: f1r3fly
             repository: F1R3FLY-io/f1r3node-rust
-            revision: 932fd0aec4716f9008d429e1363263f3dc13ec0d
+            revision: 49961f44dcf23d65d7510c17d9fd5e75ffbfa149
             toolchain: nightly-2026-02-09
     runs-on: ubuntu-24.04
     timeout-minutes: 50
