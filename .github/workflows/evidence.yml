@@ -10,12 +10,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Verify executable reference and committed receipt
         shell: bash
         run: |
           set -euo pipefail
           export PATH="$RUNNER_TOOL_CACHE/node/$(ls "$RUNNER_TOOL_CACHE/node" | grep '^24\.' | sort -V | tail -1)/x64/bin:$PATH"
           node --version
+          git diff --exit-code b167b15b61bbe9b19db0e40edb0983da9841e27b -- docs/public-export-method.md evidence/guard-digests.json guards tools/public-export-verify.mjs
+          npm run verify:guard-digests
           npm test
           npm run verify -- evidence/reference-run.json
           npm run audit -- --out "$RUNNER_TEMP/rho-verity-replayed.json"
@@ -25,3 +28,4 @@ jobs:
           test -n "$CHROMIUM"
           npm run test:browser
           npm run test:runtime-ui
+          npm run test:public-guard-ui

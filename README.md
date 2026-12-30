@@ -10,7 +10,7 @@
 
 `REFERENCE MODEL  ·  EVIDENCE ATLAS  ·  FORMAL BOUNDARIES  ·  REPRODUCIBLE AUDIT`
 
-**Created and directed by [Aria Fani](https://github.com/aixaria0)** — independent systems architect and RhoVision contributor.
+**Created and maintained by [Aria Fani](https://github.com/aixaria0)** — independent systems architect and RhoVision contributor.
 
 > A shared name is not a shared semantics. A passing test is not a proof of universal correctness. A missing observation is not a negative result.
 
@@ -32,7 +32,9 @@ These questions are especially important when comparing a historical protocol wi
 
 ## Explore the laboratory
 
-**Research preview v0.2.0:** 30 bounded reference cases, seven source-pinned upstream reports, and 20 formal decision-law declarations. The reference corpus is replayable through a digest-bound receipt; the formal gate and full runtime conformance have separate evidence requirements.
+**Research preview v0.3.0: reference laboratory + scoped guard evidence.** The laboratory includes 30 bounded reference cases, seven source-linked upstream reports, 20 formal decision-law declarations, and a published evidence record covering 73 historical isolated program executions. These are different evidence categories, not an aggregated count of successful tests.
+
+[Explore the guard atlas →](https://sunaria.si/rho-verity/#guards) · [Inspect the guard evidence →](#guard-evidence-the-captured-receive) · [Verify the disclosed record →](#reproduce-and-verify) · [Explore the formal laws →](formal/README.md)
 
 The static application presents a navigable atlas of guard cases, a bounded reference-model editor, source-linked observations and a separate real-runtime comparison matrix. It runs locally in the browser without a backend, account, or external runtime dependency.
 
@@ -43,6 +45,8 @@ The static application presents a navigable atlas of guard cases, a bounded refe
 | Lean formalization | State and check abstract decision invariants | Model-level proof; no production refinement proof |
 | Audit CLI | Run the reference corpus and inspect results | Does not contact or certify public nodes |
 | Web atlas | Inspect cases and interact with the reference model | Visualization does not promote evidence |
+| Runtime baseline | Compare closed plain-Rholang programs at pinned revisions | Public raw receipts; local observation, not node consensus |
+| Guard-study digest | Inspect committed case-level outcomes and cross-check disclosed relations | Withheld bytes are not independently authenticated by the public verifier |
 
 ### Quick start
 
@@ -64,6 +68,23 @@ npm run serve
 ```
 
 Open [http://127.0.0.1:8889](http://127.0.0.1:8889) on the same machine. The loopback binding is intentional: it does not expose a server on the public network.
+
+### SDK
+
+Import the reference evaluator directly as an ES module; no runtime installation or network service is required:
+
+```js
+import { evaluateGuard } from "./src/core.mjs";
+
+const decision = evaluateGuard({
+  op: "eq",
+  left: { op: "lit", value: 42 },
+  right: { op: "lit", value: 42 }
+});
+console.log(decision);
+```
+
+The supported API is `evaluateGuard(expression, env, opts)`, `assessCase(caseRecord)` and `REFERENCE_LIMITS` from [src/core.mjs](src/core.mjs), plus the [case registry](src/cases.mjs). Results use `holds`, `does-not-hold` or `undecided`. Inputs are bounded structured expressions, not arbitrary executable code.
 
 For the Lean model, follow the version-pinned toolchain and commands declared in [formal/](formal/). A successful Lean check establishes only the propositions stated there, not the equivalence of the JS evaluator with any production runtime.
 
@@ -119,6 +140,73 @@ See the [upstream evidence register](evidence/upstream.md) and [corpus guide](do
 
 A historical F1R3FLY source pin could not resolve its locked parser dependency, and our first master run supplied an existing empty store directory, causing startup failure before evaluation. Both are retained as separate trial records, not counted as semantic failures. No upstream source or expectation was modified.
 
+## Guard evidence: the captured receive
+
+![Evidence ledger for the captured receive: public baseline, primary three-path comparison, two historical residual phases and prospective strict-v2 study](docs/verity-evidence.svg)
+
+The finite reference model is not the interesting empirical result by itself. A more discriminating question is whether a captured equality on a guarded receive admits a concrete observation under a fixed local execution path.
+
+### Primary study: eleven original fixtures, three paths
+
+| Observation | Native master | Native canary | Translated path |
+|---|---:|---:|---:|
+| Eight matching cases | 8 | 8 | 8 |
+| Two boundary probes | 2 alternative branches | 2 alternative branches | 2 named refusals |
+| Captured receive | Inconclusive | Inconclusive | Expected marker observed |
+
+The primary study records 31 runtime executions and two non-executed translator refusals. The two boundary probes are diagnostic differences, not successful translated runtime tests. The original captured receive remains inconclusive on both native paths; a missing marker alone cannot establish missed consumption.
+
+### Residual study: matched controls
+
+The original exploratory study and stricter historical confirmation each ran three fixtures on both native revisions (12 executions total). Their original classifications and subsequent stricter classifications are preserved separately. The stricter replay is a reclassification of retained historical bytes, not a new experiment.
+
+A separately collected prospective study then ran all three fixtures on each native pin (six executions). Its reported original and replay classifications agree:
+
+| Fixture | Observation on both native pins |
+|---|---|
+| No-consumer control | The two private sends remain |
+| Literal-equality control | Required consumption witness appears |
+| Captured-equality target | Both nonpersistent sends, values 66 and 67, remain on the same private channel; no completion marker for the receive |
+
+This narrows the primary uncertainty to a **reported local missed-consumption witness** for the selected captured-receive fixture under both pinned native observer CLI configurations. The translated path had independently produced its expected marker on that original fixture. Those are different execution paths, not a proof of native language parity, a production protocol defect, or a universal ranking.
+
+### Evidence ledger
+
+| Study | Historical executions | What is available here |
+|---|---:|---|
+| Common-language baseline | 24 | Source pins, raw outputs and receipts |
+| Guard comparison | 31 | Original fixtures, outcome records and digest commitments |
+| Exploratory residual + historical strict confirmation | 12 | Original fixtures, original/replay dispositions and commitments |
+| Prospective strict-v2 | 6 | Matched controls, original/replay dispositions and commitments |
+| **Total** | **73** | Distinct historical program executions; not a pass count |
+
+Two named translator refusals are excluded from that execution total. Reference-model evaluations, Lean theorem declarations, build failures, startup failures and replay reclassifications are not counted as new runtime executions.
+
+### Public source identity
+
+| Component | Exact pinned revision |
+|---|---|
+| F1R3FLY native master | [`49961f44dcf23d65d7510c17d9fd5e75ffbfa149`](https://github.com/F1R3FLY-io/f1r3node-rust/tree/49961f44dcf23d65d7510c17d9fd5e75ffbfa149) |
+| F1R3FLY native canary | [`b7294a208bdeef786ddf216c4f9dc4ebb0a4d5d5`](https://github.com/F1R3FLY-io/f1r3node-rust/tree/b7294a208bdeef786ddf216c4f9dc4ebb0a4d5d5) |
+| J2rho translator | [`1feffd9060174ec56486213856431e4be74eb36f`](https://github.com/rhovision-org/js2rho/tree/1feffd9060174ec56486213856431e4be74eb36f) |
+| Rholo in-memory runtime | [`54bcb4c041f63dd7fbd5042de56acbf610bf3f8d`](https://github.com/rhovision-org/rholo/tree/54bcb4c041f63dd7fbd5042de56acbf610bf3f8d) |
+
+The two native paths use the standalone local observer CLI with default settings, not activated full-node cost protocol. The translated path executes generated plain Rholang, not native `where` syntax. See [target manifest](guards/targets.json) for toolchains and invocation profiles.
+
+## Reproduce and verify
+
+```sh
+node tools/public-export-verify.mjs .
+```
+
+The standalone verifier checks canonical JSON, all 18 disclosed source-file commitments, role-specific outcomes, original/replay relationships and digest consistency rules in [the public record](evidence/guard-digests.json). See [method and independent reproduction instructions](docs/public-export-method.md) and [original fixture index](guards/corpus.json).
+
+**A commitment is not a witness.** The guard experiment's generated compiler programs and raw historical logs are not distributed. Its digest commitments identify those bytes but cannot independently establish their contents, origin or execution. The public verifier checks precisely the disclosed bytes and relations; independent reproduction requires running the original fixtures against the public pins and collecting new evidence. This distinction is why the raw public baseline and the digest-only guard study remain visibly separate.
+
+The independently reviewed clean evidence export is preserved at [public commit b167b15](https://github.com/aixaria0/rho-verity/commit/b167b15b61bbe9b19db0e40edb0983da9841e27b). The reviewed distribution archive had SHA-256 `965c6be85a277d21f69e6dbb18f209035cfccade551a5a78d6ecdc6a33d7af3b`. This checksum identifies the reviewed archive, not the current evolving repository or a GitHub-generated source ZIP. Review of the export is not independent public reproduction of withheld executions.
+
+No experiment operates a public network or deploys a contract to a live chain.
+
 ## Research documents
 
 - [Methodology](docs/methodology.md) — claim taxonomy, equivalence boundaries, falsification protocol and release gates.
@@ -128,12 +216,12 @@ A historical F1R3FLY source pin could not resolve its locked parser dependency, 
 
 ## Status and scope
 
-**Research preview with an independently executed common-language baseline.** The current repository includes finite reference semantics, checked formal decision laws and a source-pinned, isolated two-runtime experiment. It is not a complete rho-calculus, a production interpreter, a security audit of a live network, or a benchmarking endorsement. Guard-extension and translator-mediated conformance remain future work. Costs, payer attribution, message consumption, state roots, and historical replay do not become model-certified by appearing in the atlas.
+**Scoped research preview, not production certification.** The current repository includes finite reference semantics, formal decision laws, a source-pinned common-language baseline and a digest-only guard comparison record. The twenty formal laws concern normalized decisions and telemetry noninterference under stated definitions; use the pinned Lean toolchain and exact formal CI for checked propositions. The repository is not a complete rho-calculus, a production interpreter, a security audit of a live network, or a benchmarking endorsement. Full native guard-extension conformance, broad translator coverage and production protocol validation remain open. Costs, payer attribution, message consumption, state roots, and historical replay do not become model-certified by appearing in the atlas.
 
 The project is designed for reproducible collaboration; no organization is claimed to endorse it. All observations should be interpreted under their documented assumptions.
 
 ## Attribution and rights
 
-Rho Verity is a project created and directed by Aria Fani. Contributions and source references should preserve their own provenance. See [CITATION.cff](CITATION.cff) for citation metadata and [LICENSE](LICENSE) for permissions applicable to this repository. No third-party source is relicensed by citation or reference.
+Rho Verity is a project created and maintained by Aria Fani. Contributions and source references should preserve their own provenance. See [CITATION.cff](CITATION.cff) for citation metadata and [LICENSE](LICENSE) for permissions applicable to this repository. No third-party source is relicensed by citation or reference.
 
 Questions and reproducible corrections are always more valuable than untestable assurances.

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="t d">
+<title id="t">Rho Verity: a ledger of observations</title><desc id="d">Four distinct studies count 24, 31, 12 and 6 historical program executions. The prospective study reports matched controls and a captured receive residual witness on two native local pins.</desc>
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#293638" opacity=".4"/></pattern><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#131a1c"/><stop offset="1" stop-color="#0b1011"/></linearGradient></defs>
+<rect width="1280" height="420" rx="14" fill="url(#bg)"/><rect width="1280" height="420" rx="14" fill="url(#grid)"/><rect x="1" y="1" width="1278" height="418" rx="14" fill="none" stroke="#3b4e4c"/>
+<g font-family="monospace" fill="#bce58c" font-size="15" letter-spacing="3"><text x="42" y="42">EVIDENCE LEDGER / 01</text></g>
+<text x="42" y="89" font-family="Georgia,serif" font-size="41" fill="#f3f5e9">73 historical program executions</text>
+<text x="42" y="118" font-family="sans-serif" font-size="17" fill="#a5b4ac">Distinct studies; no aggregate pass rate. Two non-executed refusals excluded.</text>
+<path d="M72 172H1172" stroke="#5aada2" stroke-width="2" stroke-dasharray="6 7"/>
+<g font-family="monospace" font-size="13" fill="#b8c5bd">
+<rect x="40" y="148" width="276" height="224" rx="8" fill="#121d1d" stroke="#afd887"/>
+<rect x="348" y="148" width="276" height="224" rx="8" fill="#121d1d" stroke="#6ba6a0"/>
+<rect x="656" y="148" width="276" height="224" rx="8" fill="#121d1d" stroke="#6ba6a0"/>
+<rect x="964" y="148" width="276" height="224" rx="8" fill="#121d1d" stroke="#e5bf7d"/>
+<text x="60" y="178" fill="#bce58c">01 / RAW PUBLIC</text><text x="368" y="178" fill="#bce58c">02 / DIGEST RECORD</text><text x="676" y="178" fill="#bce58c">03 / DIGEST RECORD</text><text x="984" y="178" fill="#e5bf7d">04 / DIGEST RECORD</text>
+<g fill="#f3f5e9" font-family="Georgia,serif" font-size="60"><text x="58" y="246">24</text><text x="366" y="246">31</text><text x="674" y="246">12</text><text x="982" y="246">6</text></g>
+<g font-family="sans-serif" font-size="17" fill="#e1e9df"><text x="60" y="280">Common-language baseline</text><text x="368" y="280">Three-path guard comparison</text><text x="676" y="280">Two historical residual studies</text><text x="984" y="280">Prospective residual study</text></g>
+<text x="60" y="307">12 matching cases</text><text x="368" y="307">8 common cases</text><text x="676" y="307">Original labels retained</text><text x="984" y="307">2 controls + 1 target / pin</text>
+<text x="60" y="332">2 runtime pins</text><text x="368" y="332">2 refusals; target unresolved</text><text x="676" y="332">Strict replay distinguished</text><text x="984" y="332">Reported residual witness</text>
+<text x="42" y="402" fill="#9ba9a4">SCOPE BEFORE ASSERTION</text><text x="1238" y="402" text-anchor="end" fill="#9ba9a4">COMMITMENTS ≠ RAW PROOF</text></g></svg>

@@ -13,16 +13,16 @@
   <a class="skip" href="#atlas">Skip to evidence atlas</a>
   <header class="masthead">
     <a class="brand" href="#top" aria-label="Rho Verity home"><img src="./assets/verity-mark.svg" width="38" height="38" alt=""><span>rho<span class="brand-accent">verity</span><small>SEMANTIC LABORATORY</small></span></a>
-    <nav aria-label="Sections"><a href="#atlas">Atlas</a><a href="#experiment">Experiment</a><a href="#runtime" aria-label="Runtime comparison">Runtime</a><a href="#method">Method</a></nav>
-    <div class="edition"><i></i><span>RESEARCH PREVIEW</span></div>
+    <nav aria-label="Sections"><a href="#atlas">Atlas</a><a href="#experiment">Experiment</a><a href="#runtime" aria-label="Runtime comparison">Runtime</a><a href="#guards">Guards</a><a href="#method">Method</a></nav>
+    <div class="edition"><i></i><span>V0.3.0 · RESEARCH PREVIEW</span></div>
   </header>
   <main id="top">
     <section class="hero" aria-labelledby="headline">
       <div class="hero-copy">
         <p class="eyebrow"><span class="index-mark">01</span> / CONFORMANCE · REPRODUCIBILITY · PROVENANCE</p>
         <h1 id="headline">A claim is not<br>its <em>proof.</em></h1>
-        <p class="hero-desc">A version-aware laboratory for the Rholang ecosystem. Inspect the difference between a reference decision, reported runtime behavior and evidence that has yet to be collected.</p>
-        <div class="hero-actions"><a class="btn primary" href="#atlas">Explore the evidence <span aria-hidden="true">↘</span></a><a class="textlink" href="#method">Read the method <span aria-hidden="true">→</span></a></div>
+        <p class="hero-desc">A version-aware laboratory for the Rholang ecosystem. Inspect the difference between a reference decision, reported runtime behavior and evidence that has yet to be collected. Explore a scoped record of 73 historical local executions.</p>
+        <div class="hero-actions"><a class="btn primary" href="#atlas">Explore the evidence <span aria-hidden="true">↘</span></a><a class="textlink" href="#guards">Guard evidence <span aria-hidden="true">↘</span></a><a class="textlink" href="#method">Read the method <span aria-hidden="true">→</span></a></div>
         <p class="credit">Created by <strong>Aria Fani</strong> <span>·</span> Independent research infrastructure</p>
       </div>
       <figure class="hero-figure" aria-labelledby="diagram-caption">
@@ -138,8 +138,32 @@
       </div>
     </section>
 
+    <section class="section guard-atlas" id="guards" aria-labelledby="guards-title">
+      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">05</span> / REPORTED GUARD EVIDENCE</p><h2 id="guards-title">Follow the witness.</h2></div><p>One corpus, three execution paths and three local-storage studies. Trace disclosed source bytes and reported outcome commitments without conflating them with public runtime verification.</p></div>
+      <div class="guard-atlas-frame">
+        <aside class="guard-boundary" aria-label="Public evidence boundary"><div><p class="eyebrow">PUBLIC DIGEST PROJECTION / V2</p><h3>Source open. Receipts committed.</h3><p>The original fixtures, method and record are public. Withheld runtime transcripts, generated programs, receipts and archive bytes are represented by SHA-256 commitments only. A matching digest does not establish that the represented result is correct.</p></div><div class="guard-boundary-side"><span class="pill neutral" id="guard-public-status" role="status">CHECKING DISCLOSED BYTES</span><a class="source-link" href="./evidence/guard-digests.json">Digest record ↗</a><a class="source-link" href="./docs/public-export-method.md">Verification method ↗</a></div></aside>
+        <p id="guard-public-pending" class="guard-pending" role="status">Checking the fixed projection and all disclosed source files. No outcome is displayed until these checks pass.</p>
+        <div id="guard-public-results" hidden>
+          <div class="guard-projection" id="guard-projection"></div>
+          <div class="guard-stage-nav" role="group" aria-label="Evidence stage">
+            <button type="button" class="guard-stage" data-stage="guardStudy" aria-pressed="true"><span>01 / MARKERS</span><strong>Guard matrix</strong><small>11 source fixtures</small></button>
+            <button type="button" class="guard-stage" data-stage="originalResidualStudy" aria-pressed="false"><span>02 / STORAGE</span><strong>Original residual</strong><small>Inconclusive gate</small></button>
+            <button type="button" class="guard-stage" data-stage="strictConfirmation" aria-pressed="false"><span>03 / REPETITION</span><strong>Strict v1</strong><small>Reported comparison</small></button>
+            <button type="button" class="guard-stage" data-stage="strictV2" aria-pressed="false"><span>04 / REPETITION</span><strong>Strict v2</strong><small>Separate protocol</small></button>
+          </div>
+          <div class="guard-stage-heading" id="guard-stage-heading" aria-live="polite"></div>
+          <div id="guard-stage-provenance" class="guard-stage-provenance"></div>
+          <div id="guard-stage-census" class="guard-stage-census" aria-label="Reported outcome census"></div>
+          <div class="guard-matrix-controls"><div><p class="eyebrow">COMMITMENT MATRIX</p><p class="boundary-note">Expand a fixture for exact source and execution commitments.</p></div><div><label for="guard-public-filter">Filter reported outcomes</label><select id="guard-public-filter"></select></div></div>
+          <div id="guard-public-rows" class="guard-public-rows"></div>
+          <p id="guard-public-count" class="boundary-note" aria-live="polite"></p>
+        </div>
+        <p class="guard-footnote">The primary marker comparison and each storage study retain their own outcome dispositions. The bounded translated-execution candidate concerns one local captured-equality fixture, not aggregate superiority, runtime equivalence, cost parity or consensus behavior. The digest record does not authorize release or integration.</p>
+      </div>
+    </section>
+
     <section class="section method" id="method" aria-labelledby="method-title">
-      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">05</span> / METHOD &amp; BOUNDARIES</p><h2 id="method-title">Scope before certainty.</h2></div><p>One standard for every implementation. A deliberately small executable model is the start of conformance, not its conclusion.</p></div>
+      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">06</span> / METHOD &amp; BOUNDARIES</p><h2 id="method-title">Scope before certainty.</h2></div><p>One standard for every implementation. A deliberately small executable model is the start of conformance, not its conclusion.</p></div>
       <ol class="method-list">
         <li><span>01</span><div><h3>State the semantics.</h3><p>Every fixture declares a guard site, bounded reference protocol, input expression, environment and expected outcome. Unknown constructs and underspecified policies are not silently treated as false.</p></div><span class="pill local">REFERENCE</span></li>
         <li><span>02</span><div><h3>Keep evidence attributable.</h3><p>External observations retain a runtime, revision, source and limitations. Historical compatibility is separate from corrected semantics.</p></div><span class="pill reported">REPORTED</span></li>
@@ -149,9 +173,10 @@
       <div class="author"><img src="./assets/verity-mark.svg" width="50" height="50" alt=""><div><p class="eyebrow">CREATOR &amp; PROJECT OWNER</p><h3>Aria Fani</h3><p>Independent systems architecture · formal conformance · reproducible engineering</p></div><a class="textlink" href="https://github.com/aixaria0" target="_blank" rel="noopener noreferrer">Public profile ↗</a></div>
     </section>
   </main>
-  <footer><span>RHO VERITY / RESEARCH PREVIEW</span><span>Claims remain scoped to evidence.</span><a href="#top">Back to top ↑</a></footer>
+  <footer><span>RHO VERITY / V0.3.0</span><span>Claims remain scoped to evidence.</span><a href="#top">Back to top ↑</a></footer>
   <noscript><p class="empty">Enable JavaScript to run the local model and inspect the evidence atlas.</p></noscript>
   <script type="module" src="./src/ui.mjs"></script>
   <script type="module" src="./src/runtime-ui.mjs"></script>
+  <script type="module" src="./src/public-guard-ui.mjs"></script>
 </body>
 </html>

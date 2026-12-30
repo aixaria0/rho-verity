@@ -73,7 +73,7 @@ An empty observation list means no upstream observation attached, not failure an
 3. **Provenance boundary:** upstream observations remain attributed reports. Source links are references, not executable inputs.
 4. **Formal boundary:** Lean propositions are checked against Lean definitions and hypotheses. Neither model coverage nor runtime refinement is automatically established.
 5. **Presentation boundary:** UI labels preserve evidence category. Rendering cannot turn a report into an executed experiment.
-6. **Execution boundary:** the baseline runs source-pinned offline adapters in disposable hosted environments, never live networks. Future extension-specific adapters must preserve the same boundary.
+6. **Execution boundary:** the baseline runs source-pinned offline adapters in disposable hosted environments, never live networks. The scoped guard study used the same isolation principle, with different pinned execution paths. Its public digest-only verifier is explicitly separate from the withheld historical observation bytes. Future extension-specific adapters must preserve the same boundary.
 
 ## Adapter contract
 
@@ -82,3 +82,7 @@ An adapter should provide a separately versioned manifest of runtime/build ident
 The reference evaluator remains independent from the production adapters. This prevents a runtime's result from silently becoming the definition of correctness. If the reference itself is challenged, version it and add a disconfirming fixture rather than editing case history.
 
 A later refinement map may connect Lean definitions to an implementation, but that map is a new proof obligation. Keep it visible.
+
+## Disclosed guard-study layer
+
+The original guard fixtures and exact target manifest live in [guards/](../guards/). The [public digest record](../evidence/guard-digests.json) preserves bounded outcome categories and source commitments without publishing generated compiler programs or raw logs. The standalone [verifier](../tools/public-export-verify.mjs) checks the available bytes and disclosed relationships only. It cannot authenticate withheld evidence or establish runtime behavior from those hashes. See the [reproduction boundary](public-export-method.md).

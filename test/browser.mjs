@@ -75,7 +75,7 @@ try {
     assert.equal(await run('document.querySelector("#case-count").textContent'),String(CASES.length));
     assert.equal(await run('document.querySelector("#observation-count").textContent'),String(obsCount));
     assert.equal(await run('document.querySelector("#verified-count").textContent'),CASES.length+' / '+CASES.length);
-    assert.equal(await run('document.querySelectorAll("button[aria-pressed=true]").length'),1);
+    assert.equal(await run('document.querySelectorAll("#case-list button[aria-pressed=true]").length'),1);
     assert.match(await run('document.querySelector("#observations-list").textContent'),/No upstream observation/);
     await noOverflow('overview '+width);
     await shot('verity-overview-'+width);
