@@ -1,0 +1,35 @@
+{
+  "schema": "rho-verity/runtime-targets/v1",
+  "engines": [
+    {
+      "id": "rholo",
+      "repository": "rhovision-org/rholo",
+      "revision": "54bcb4c041f63dd7fbd5042de56acbf610bf3f8d",
+      "entry": "Fresh in-memory upstream runtime via independent integration test; no public node",
+      "args": [
+        "--exact",
+        "verity_observe",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "completionMarker": "RV_RUNTIME_COMPLETE",
+      "errorPattern": "panicked at|test result: FAILED"
+    },
+    {
+      "id": "f1r3fly",
+      "repository": "F1R3FLY-io/f1r3node-rust",
+      "revision": "932fd0aec4716f9008d429e1363263f3dc13ec0d",
+      "entry": "Upstream standalone observer-mode rholang-cli, default protocol settings; fresh local storage",
+      "args": [
+        "--quiet",
+        "--data-dir",
+        "{data}",
+        "--map-size",
+        "67108864",
+        "{program}"
+      ],
+      "completionMarker": "Estimated deploy cost:",
+      "errorPattern": "Errors received during evaluation:|error in:"
+    }
+  ]
+}

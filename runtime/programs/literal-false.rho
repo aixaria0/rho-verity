@@ -1,0 +1,7 @@
+new stdout(`rho:io:stdout`) in {
+  if (false) {
+    stdout!("RV_LITERAL_FALSE_FAIL")
+  } else {
+    stdout!("RV_LITERAL_FALSE_PASS")
+  }
+}

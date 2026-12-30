@@ -1,0 +1,15 @@
+new stdout(`rho:io:stdout`) in {
+  new outer, inner in {
+    outer!(73) |
+    for (@bound <- outer) {
+      inner!(79) |
+      for (@candidate <- inner) {
+        if (bound == candidate) {
+          stdout!("RV_CAPTURE_UNEQUAL_FAIL")
+        } else {
+          stdout!("RV_CAPTURE_UNEQUAL_PASS")
+        }
+      }
+    }
+  }
+}

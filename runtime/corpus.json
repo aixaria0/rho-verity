@@ -1,0 +1,188 @@
+{
+  "schema": "rho-verity/runtime-corpus/v1",
+  "scope": "plain-rholang-common-subset",
+  "execution": "not-run",
+  "description": "Original closed common-language probes. Expected markers are hypotheses; real observations require verified runtime execution. These are not where-guard programs.",
+  "cases": [
+    {
+      "id": "stdout-control",
+      "file": "runtime/programs/stdout-control.rho",
+      "title": "Standard output binding",
+      "scope": "ordinary-stdout-control",
+      "description": "A direct literal send to the local stdout system process; checks the observation path before interpreting results.",
+      "expected": {
+        "markers": [
+          "RV_STDOUT_CONTROL_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_STDOUT_CONTROL_FAIL"
+        ]
+      }
+    },
+    {
+      "id": "literal-true",
+      "file": "runtime/programs/literal-true.rho",
+      "title": "True conditional branch",
+      "scope": "ordinary-boolean-control",
+      "description": "An ordinary conditional with a literal true selects its first branch.",
+      "expected": {
+        "markers": [
+          "RV_LITERAL_TRUE_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_LITERAL_TRUE_FAIL"
+        ]
+      }
+    },
+    {
+      "id": "literal-false",
+      "file": "runtime/programs/literal-false.rho",
+      "title": "False conditional branch",
+      "scope": "ordinary-boolean-control",
+      "description": "An ordinary conditional with a literal false selects its alternate branch.",
+      "expected": {
+        "markers": [
+          "RV_LITERAL_FALSE_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_LITERAL_FALSE_FAIL"
+        ]
+      }
+    },
+    {
+      "id": "integer-equality",
+      "file": "runtime/programs/integer-equality.rho",
+      "title": "Equal integers",
+      "scope": "ordinary-equality",
+      "description": "The equality of two equal integers, evaluated outside receive guards, is true.",
+      "expected": {
+        "markers": [
+          "RV_INTEGER_EQUALITY_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_INTEGER_EQUALITY_FAIL"
+        ]
+      }
+    },
+    {
+      "id": "integer-inequality",
+      "file": "runtime/programs/integer-inequality.rho",
+      "title": "Different integers",
+      "scope": "ordinary-equality",
+      "description": "The equality of two different integers, evaluated outside receive guards, is false.",
+      "expected": {
+        "markers": [
+          "RV_INTEGER_INEQUALITY_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_INTEGER_INEQUALITY_FAIL"
+        ]
+      }
+    },
+    {
+      "id": "list-concat",
+      "file": "runtime/programs/list-concat.rho",
+      "title": "Ordered list concatenation",
+      "scope": "ordinary-collection-expression",
+      "description": "Ordinary list concatenation preserves the sequence of elements.",
+      "expected": {
+        "markers": [
+          "RV_LIST_CONCAT_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_LIST_CONCAT_FAIL"
+        ]
+      }
+    },
+    {
+      "id": "list-order",
+      "file": "runtime/programs/list-order.rho",
+      "title": "List order matters",
+      "scope": "ordinary-collection-expression",
+      "description": "Ordinary list equality reports that a reversed two-element sequence is not identical.",
+      "expected": {
+        "markers": [
+          "RV_LIST_ORDER_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_LIST_ORDER_FAIL"
+        ]
+      }
+    },
+    {
+      "id": "list-length",
+      "file": "runtime/programs/list-length.rho",
+      "title": "List length method",
+      "scope": "ordinary-method",
+      "description": "Ordinary list length is evaluated and compared to the known number of elements.",
+      "expected": {
+        "markers": [
+          "RV_LIST_LENGTH_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_LIST_LENGTH_FAIL"
+        ]
+      }
+    },
+    {
+      "id": "set-member-present",
+      "file": "runtime/programs/set-member-present.rho",
+      "title": "Present set member",
+      "scope": "ordinary-method-match-control",
+      "description": "Ordinary membership evaluates to true; the Boolean is matched as a workaround control, not a where guard.",
+      "expected": {
+        "markers": [
+          "RV_SET_MEMBER_PRESENT_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_SET_MEMBER_PRESENT_FAIL"
+        ]
+      }
+    },
+    {
+      "id": "set-member-absent",
+      "file": "runtime/programs/set-member-absent.rho",
+      "title": "Absent set member",
+      "scope": "ordinary-method-match-control",
+      "description": "Ordinary membership evaluates to false; the Boolean is matched without a where guard.",
+      "expected": {
+        "markers": [
+          "RV_SET_MEMBER_ABSENT_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_SET_MEMBER_ABSENT_FAIL"
+        ]
+      }
+    },
+    {
+      "id": "capture-equal",
+      "file": "runtime/programs/capture-equal.rho",
+      "title": "Equal outer binding",
+      "scope": "ordinary-capture-control",
+      "description": "Nested unguarded receives bind a value and compare it to an outer binding in the body; not a guarded-receive equivalence claim.",
+      "expected": {
+        "markers": [
+          "RV_CAPTURE_EQUAL_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_CAPTURE_EQUAL_FAIL"
+        ]
+      }
+    },
+    {
+      "id": "capture-unequal",
+      "file": "runtime/programs/capture-unequal.rho",
+      "title": "Unequal outer binding",
+      "scope": "ordinary-capture-control",
+      "description": "Nested unguarded receives bind different values, and the same ordinary captured-variable comparison selects the alternate branch.",
+      "expected": {
+        "markers": [
+          "RV_CAPTURE_UNEQUAL_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_CAPTURE_UNEQUAL_FAIL"
+        ]
+      }
+    }
+  ]
+}

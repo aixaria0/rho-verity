@@ -1,0 +1,7 @@
+new stdout(`rho:io:stdout`) in {
+  if ([11, 17] == [17, 11]) {
+    stdout!("RV_LIST_ORDER_FAIL")
+  } else {
+    stdout!("RV_LIST_ORDER_PASS")
+  }
+}

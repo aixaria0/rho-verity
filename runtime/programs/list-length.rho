@@ -1,0 +1,7 @@
+new stdout(`rho:io:stdout`) in {
+  if ([13, 23, 37, 53].length() == 4) {
+    stdout!("RV_LIST_LENGTH_PASS")
+  } else {
+    stdout!("RV_LIST_LENGTH_FAIL")
+  }
+}

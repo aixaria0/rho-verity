@@ -1,0 +1,89 @@
+name: Offline runtime comparison
+on:
+  push:
+    branches: [feat/runtime-conformance]
+    paths:
+      - 'runtime/**'
+      - '.github/workflows/runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lane:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: rholo
+            repository: rhovision-org/rholo
+            revision: 54bcb4c041f63dd7fbd5042de56acbf610bf3f8d
+            toolchain: '1.95.0'
+          - id: f1r3fly
+            repository: F1R3FLY-io/f1r3node-rust
+            revision: 932fd0aec4716f9008d429e1363263f3dc13ec0d
+            toolchain: nightly-2026-02-09
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '2'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ${{ matrix.repository }}
+          ref: ${{ matrix.revision }}
+          path: _runtime
+          persist-credentials: false
+      - name: Verify source and install toolchain/dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C _runtime rev-parse HEAD)" = "${{ matrix.revision }}"
+          rustup toolchain install "${{ matrix.toolchain }}" --profile minimal
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends build-essential cmake git liblmdb-dev libssl-dev pkg-config protobuf-compiler libprotobuf-dev clang libclang-dev
+      - name: Build exact local runtime entrypoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$GITHUB_WORKSPACE"
+          cd "$ROOT/_runtime"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/verity-target"
+          rustc +${{ matrix.toolchain }} --version --verbose
+          cargo +${{ matrix.toolchain }} --version
+          if [ "${{ matrix.id }}" = rholo ]; then
+            cp "$ROOT/runtime/adapters/rholo_observe.rs" rholang/tests/verity_observe.rs
+            cargo +${{ matrix.toolchain }} test --locked -p rchain-rholang --test verity_observe --no-run --message-format=json > "$RUNNER_TEMP/build.jsonl"
+            mapfile -t binaries < <(jq -r 'select(.reason=="compiler-artifact" and .target.name=="verity_observe" and (.target.kind|index("test")) and .executable!=null)|.executable' "$RUNNER_TEMP/build.jsonl")
+            test "${#binaries[@]}" -eq 1
+            binary="${binaries[0]}"
+          else
+            export RUSTFLAGS='-C target-feature=+aes,+sse2'
+            cargo +${{ matrix.toolchain }} build --locked -p rholang --bin rholang-cli
+            binary="$CARGO_TARGET_DIR/debug/rholang-cli"
+          fi
+          test -x "$binary"
+          printf '%s\n' "$binary" > "$RUNNER_TEMP/verity-binary-path"
+          sha256sum "$binary"
+          git rev-parse HEAD
+      - name: Execute each closed program in a network-disabled namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TOOL_CACHE/node/$(ls "$RUNNER_TOOL_CACHE/node" | grep '^24\.' | sort -V | tail -1)/x64/bin:$PATH"
+          binary="$(cat "$RUNNER_TEMP/verity-binary-path")"
+          # No remote node, credentials or integration services are used. Failing to isolate aborts.
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups env -i PATH="$PATH" HOME="$RUNNER_TEMP" LANG=C LC_ALL=C             "$(command -v node)" runtime/run.mjs "${{ matrix.id }}" "$GITHUB_WORKSPACE/_runtime" "$binary" "$RUNNER_TEMP/verity-result"
+          test -s "$RUNNER_TEMP/verity-result/receipt.json"
+      - name: Retain evidence (not runtime binaries or upstream sources)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: runtime-evidence-${{ matrix.id }}
+          path: ${{ runner.temp }}/verity-result
+          if-no-files-found: error
+          retention-days: 7

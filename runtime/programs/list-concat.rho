@@ -1,0 +1,7 @@
+new stdout(`rho:io:stdout`) in {
+  if (([31, 47] ++ [59, 61]) == [31, 47, 59, 61]) {
+    stdout!("RV_LIST_CONCAT_PASS")
+  } else {
+    stdout!("RV_LIST_CONCAT_FAIL")
+  }
+}

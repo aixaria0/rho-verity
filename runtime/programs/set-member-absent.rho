@@ -1,0 +1,6 @@
+new stdout(`rho:io:stdout`) in {
+  match Set(17, 43, 71).contains(89) {
+    false => { stdout!("RV_SET_MEMBER_ABSENT_PASS") }
+    _     => { stdout!("RV_SET_MEMBER_ABSENT_FAIL") }
+  }
+}

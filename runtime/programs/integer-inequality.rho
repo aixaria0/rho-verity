@@ -1,0 +1,7 @@
+new stdout(`rho:io:stdout`) in {
+  if (41 == 43) {
+    stdout!("RV_INTEGER_INEQUALITY_FAIL")
+  } else {
+    stdout!("RV_INTEGER_INEQUALITY_PASS")
+  }
+}
