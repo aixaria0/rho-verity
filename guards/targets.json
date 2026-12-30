@@ -1,0 +1,60 @@
+{
+  "schema": "rho-verity/guard-targets/v1",
+  "translator": {
+    "repository": "rhovision-org/js2rho",
+    "revision": "1feffd9060174ec56486213856431e4be74eb36f",
+    "entry": "bin/f1r3lang2rho.js",
+    "dependency": "acorn@8.19.2; pinned package-lock, npm ci --omit=dev --ignore-scripts"
+  },
+  "engines": [
+    {
+      "id": "f1-master",
+      "repository": "F1R3FLY-io/f1r3node-rust",
+      "revision": "49961f44dcf23d65d7510c17d9fd5e75ffbfa149",
+      "toolchain": "nightly-2026-02-09",
+      "profile": "native standalone observer CLI default; seal-recording disabled",
+      "args": [
+        "--quiet",
+        "--data-dir",
+        "{data}/store",
+        "--map-size",
+        "67108864",
+        "{program}"
+      ],
+      "completionMarker": "Estimated deploy cost:",
+      "errorPattern": "Errors received during evaluation:|error in:"
+    },
+    {
+      "id": "f1-canary",
+      "repository": "F1R3FLY-io/f1r3node-rust",
+      "revision": "b7294a208bdeef786ddf216c4f9dc4ebb0a4d5d5",
+      "toolchain": "nightly-2026-02-09",
+      "profile": "native standalone observer CLI default; seal-recording disabled, not activated full-node cost protocol",
+      "args": [
+        "--quiet",
+        "--data-dir",
+        "{data}/store",
+        "--map-size",
+        "67108864",
+        "{program}"
+      ],
+      "completionMarker": "Estimated deploy cost:",
+      "errorPattern": "Errors received during evaluation:|error in:"
+    },
+    {
+      "id": "rholo-translated",
+      "repository": "rhovision-org/rholo",
+      "revision": "54bcb4c041f63dd7fbd5042de56acbf610bf3f8d",
+      "toolchain": "1.95.0",
+      "profile": "Rholo in-memory integration runtime executing emitted plain Rholang, not native f1r3lang",
+      "args": [
+        "--exact",
+        "verity_observe",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "completionMarker": "RV_RUNTIME_COMPLETE",
+      "errorPattern": "panicked at|test result: FAILED"
+    }
+  ]
+}

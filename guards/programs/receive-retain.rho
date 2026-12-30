@@ -1,0 +1,14 @@
+new stdout(`rho:io:stdout`), inbox in {
+  inbox!(36) |
+  inbox!(37) |
+  for (@v <- inbox where v % 4 == 1) {
+    match v {
+      37 => {
+        for (@other <- inbox) {
+          match other { 36 => { stdout!("RV_G_RECEIVE_RETAIN_PASS") } _ => { stdout!("RV_G_RECEIVE_RETAIN_FAIL") } }
+        }
+      }
+      _ => { stdout!("RV_G_RECEIVE_RETAIN_FAIL") }
+    }
+  }
+}

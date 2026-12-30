@@ -1,0 +1,6 @@
+new stdout(`rho:io:stdout`) in {
+  match Set(14, 33, 72).contains(33) {
+    true => { stdout!("RV_G_CONTAINS_CONTROL_PASS") }
+    _ => { stdout!("RV_G_CONTAINS_CONTROL_FAIL") }
+  }
+}

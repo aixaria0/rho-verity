@@ -1,0 +1,6 @@
+new stdout(`rho:io:stdout`) in {
+  match [19] {
+    prefix where (prefix ++ [64, 81]) == [19, 64, 81] => { stdout!("RV_G_CONCAT_GUARD_PASS") }
+    _ => { stdout!("RV_G_CONCAT_GUARD_FAIL") }
+  }
+}

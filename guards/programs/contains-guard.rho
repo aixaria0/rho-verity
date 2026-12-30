@@ -1,0 +1,6 @@
+new stdout(`rho:io:stdout`) in {
+  match Set(14, 33, 72) {
+    group where group.contains(33) => { stdout!("RV_G_CONTAINS_GUARD_PASS") }
+    _ => { stdout!("RV_G_CONTAINS_GUARD_FAIL") }
+  }
+}

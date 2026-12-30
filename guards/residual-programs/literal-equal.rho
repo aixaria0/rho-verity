@@ -1,0 +1,18 @@
+new stdout(`rho:io:stdout`), queue in {
+  match 67 {
+    wanted => {
+      queue!(66) |
+      queue!(67) |
+      for (@v <- queue where v == 67) {
+        match v {
+          67 => {
+            for (@rest <- queue) {
+              match rest { 66 => { stdout!("RV_RESIDUAL_LITERAL_PASS") } _ => { stdout!("RV_RESIDUAL_LITERAL_FAIL") } }
+            }
+          }
+          _ => { stdout!("RV_RESIDUAL_LITERAL_FAIL") }
+        }
+      }
+    }
+  }
+}

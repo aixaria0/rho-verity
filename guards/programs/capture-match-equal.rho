@@ -1,0 +1,10 @@
+new stdout(`rho:io:stdout`) in {
+  match 83 {
+    key => {
+      match 83 {
+        candidate where candidate == key => { stdout!("RV_G_CAPTURE_MATCH_EQUAL_PASS") }
+        _ => { stdout!("RV_G_CAPTURE_MATCH_EQUAL_FAIL") }
+      }
+    }
+  }
+}

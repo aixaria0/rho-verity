@@ -1,0 +1,182 @@
+{
+  "schema": "rho-verity/guard-corpus/v1",
+  "scope": "guard-extension-and-translated-subset",
+  "cases": [
+    {
+      "id": "match-true",
+      "file": "guards/programs/match-true.rho",
+      "title": "True match guard",
+      "description": "An integer expression is true; the first guarded branch must be selected.",
+      "scope": "match-guard",
+      "expected": {
+        "markers": [
+          "RV_G_MATCH_TRUE_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_G_MATCH_TRUE_FAIL"
+        ]
+      },
+      "translationSupport": "expected-supported"
+    },
+    {
+      "id": "match-false",
+      "file": "guards/programs/match-false.rho",
+      "title": "False match guard",
+      "description": "An integer expression is false; the fallback branch must be selected.",
+      "scope": "match-guard",
+      "expected": {
+        "markers": [
+          "RV_G_MATCH_FALSE_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_G_MATCH_FALSE_FAIL"
+        ]
+      },
+      "translationSupport": "expected-supported"
+    },
+    {
+      "id": "capture-match-equal",
+      "file": "guards/programs/capture-match-equal.rho",
+      "title": "Captured equality in match",
+      "description": "A value bound by the surrounding match is equal to the inner pattern binding.",
+      "scope": "captured-match-guard",
+      "expected": {
+        "markers": [
+          "RV_G_CAPTURE_MATCH_EQUAL_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_G_CAPTURE_MATCH_EQUAL_FAIL"
+        ]
+      },
+      "translationSupport": "expected-supported"
+    },
+    {
+      "id": "capture-match-unequal",
+      "file": "guards/programs/capture-match-unequal.rho",
+      "title": "Captured inequality in match",
+      "description": "A value bound by the surrounding match differs from the inner pattern binding; fall through.",
+      "scope": "captured-match-guard",
+      "expected": {
+        "markers": [
+          "RV_G_CAPTURE_MATCH_UNEQUAL_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_G_CAPTURE_MATCH_UNEQUAL_FAIL"
+        ]
+      },
+      "translationSupport": "expected-supported"
+    },
+    {
+      "id": "receive-true",
+      "file": "guards/programs/receive-true.rho",
+      "title": "Positive receive guard",
+      "description": "One local message satisfies a checked arithmetic condition. Absence of marker is inconclusive, not refusal.",
+      "scope": "receive-guard",
+      "expected": {
+        "markers": [
+          "RV_G_RECEIVE_TRUE_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_G_RECEIVE_TRUE_FAIL"
+        ]
+      },
+      "translationSupport": "expected-supported"
+    },
+    {
+      "id": "receive-retain",
+      "file": "guards/programs/receive-retain.rho",
+      "title": "Receive selection and retained message",
+      "description": "Two local messages have distinct values; the guarded receiver selects the qualifying one, and its continuation reads the remaining nonqualifying message. A PASS documents selection and retention on this execution, not universal schedule independence.",
+      "scope": "receive-guard",
+      "expected": {
+        "markers": [
+          "RV_G_RECEIVE_RETAIN_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_G_RECEIVE_RETAIN_FAIL"
+        ]
+      },
+      "translationSupport": "expected-supported"
+    },
+    {
+      "id": "capture-receive-equal",
+      "file": "guards/programs/capture-receive-equal.rho",
+      "title": "Receive with captured equality",
+      "description": "A local outer match binds the expected value. The guarded receiver selects that value and leaves a distinct local message for a subsequent plain receipt; absent marker is inconclusive.",
+      "scope": "captured-receive-guard",
+      "expected": {
+        "markers": [
+          "RV_G_CAPTURE_RECEIVE_EQUAL_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_G_CAPTURE_RECEIVE_EQUAL_FAIL"
+        ]
+      },
+      "translationSupport": "expected-supported"
+    },
+    {
+      "id": "contains-control",
+      "file": "guards/programs/contains-control.rho",
+      "title": "Ordinary set membership",
+      "description": "Control: the same set membership predicate used in contains-guard evaluates true outside where.",
+      "scope": "ordinary-control",
+      "expected": {
+        "markers": [
+          "RV_G_CONTAINS_CONTROL_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_G_CONTAINS_CONTROL_FAIL"
+        ]
+      },
+      "translationSupport": "expected-supported"
+    },
+    {
+      "id": "contains-guard",
+      "file": "guards/programs/contains-guard.rho",
+      "title": "Set membership in a guard",
+      "description": "Value-level membership is true; this is a semantic-intent probe, not a claim that the pinned native guard subset implements methods. A fallback marker demonstrates divergence from ordinary expression intent; translator refusal is expected.",
+      "scope": "guard-expression-boundary",
+      "expected": {
+        "markers": [
+          "RV_G_CONTAINS_GUARD_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_G_CONTAINS_GUARD_FAIL"
+        ]
+      },
+      "translationSupport": "expected-refusal"
+    },
+    {
+      "id": "concat-control",
+      "file": "guards/programs/concat-control.rho",
+      "title": "Ordinary list concatenation",
+      "description": "Control: the same concatenation predicate used in concat-guard evaluates true outside where.",
+      "scope": "ordinary-control",
+      "expected": {
+        "markers": [
+          "RV_G_CONCAT_CONTROL_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_G_CONCAT_CONTROL_FAIL"
+        ]
+      },
+      "translationSupport": "expected-supported"
+    },
+    {
+      "id": "concat-guard",
+      "file": "guards/programs/concat-guard.rho",
+      "title": "List concatenation in a guard",
+      "description": "Value-level list concatenation and equality are true; this is a semantic-intent probe, not a claim that the pinned native guard subset implements ++. Translator refusal is expected.",
+      "scope": "guard-expression-boundary",
+      "expected": {
+        "markers": [
+          "RV_G_CONCAT_GUARD_PASS"
+        ],
+        "forbiddenMarkers": [
+          "RV_G_CONCAT_GUARD_FAIL"
+        ]
+      },
+      "translationSupport": "expected-refusal"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+new stdout(`rho:io:stdout`), pipe in {
+  pipe!(41) |
+  for (@v <- pipe where v % 4 == 1) {
+    match v { 41 => { stdout!("RV_G_RECEIVE_TRUE_PASS") } _ => { stdout!("RV_G_RECEIVE_TRUE_FAIL") } }
+  }
+}

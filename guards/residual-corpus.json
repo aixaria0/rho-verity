@@ -1,0 +1,27 @@
+{
+  "schema": "rho-verity/residual-corpus/v1",
+  "scope": "Preregistered independent local standalone CLI residual observation; original missing-marker receipt remains inconclusive",
+  "cases": [
+    {
+      "id": "no-consumer",
+      "role": "no-consumer",
+      "file": "guards/residual-programs/no-consumer.rho",
+      "sha256": "39482715af57d7b3c5a483015a34d811f994b970c500e17ff557c0f080acaeca",
+      "marker": "RV_RESIDUAL_NO_CONSUMER_PASS"
+    },
+    {
+      "id": "literal-equal",
+      "role": "literal-equal",
+      "file": "guards/residual-programs/literal-equal.rho",
+      "sha256": "d45e64f7e5a502df5114088eb5d38c5ec71bde9f25cb929a3d620d81ee663184",
+      "marker": "RV_RESIDUAL_LITERAL_PASS"
+    },
+    {
+      "id": "capture-target",
+      "role": "capture-target",
+      "file": "guards/programs/capture-receive-equal.rho",
+      "sha256": "579b9b3ee0003db4a6521fa5f03458dfb4a002005caee01e3efce3d6e54011d9",
+      "marker": "RV_G_CAPTURE_RECEIVE_EQUAL_PASS"
+    }
+  ]
+}

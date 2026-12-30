@@ -1,0 +1,6 @@
+new stdout(`rho:io:stdout`) in {
+  match 26 {
+    n where n % 5 == 1 => { stdout!("RV_G_MATCH_TRUE_PASS") }
+    _ => { stdout!("RV_G_MATCH_TRUE_FAIL") }
+  }
+}
