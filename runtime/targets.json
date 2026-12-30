@@ -19,11 +19,11 @@
       "id": "f1r3fly",
       "repository": "F1R3FLY-io/f1r3node-rust",
       "revision": "49961f44dcf23d65d7510c17d9fd5e75ffbfa149",
-      "entry": "Current public master standalone observer-mode rholang-cli, default CLI settings; fresh local storage",
+      "entry": "Current public master standalone observer-mode rholang-cli, default CLI settings; fresh local storage; storage path absent before CLI startup",
       "args": [
         "--quiet",
         "--data-dir",
-        "{data}",
+        "{data}/store",
         "--map-size",
         "67108864",
         "{program}"
@@ -41,6 +41,15 @@
       "dependencyRevision": "9b984638955e30236d06b31bac4669f4df78fc34",
       "reason": "locked parser revision not available from its declared remote; no runtime execution",
       "job": "https://github.com/aixaria0/rho-verity/actions/runs/52650864720/job/162935506172"
+    }
+  ],
+  "configurationTrials": [
+    {
+      "revision": "49961f44dcf23d65d7510c17d9fd5e75ffbfa149",
+      "workflowRun": "https://github.com/aixaria0/rho-verity/actions/runs/52651289577",
+      "job": "https://github.com/aixaria0/rho-verity/actions/runs/52651289577/job/162936927757",
+      "result": "12 inconclusive (initialization before evaluator)",
+      "cause": "Passing an existing empty temporary directory selects LMDB reopen; CLI expects a nonexistent path for new storage. Corrected adapter passes a nonexistent child path. No upstream code or expectation changed."
     }
   ]
 }
