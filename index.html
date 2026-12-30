@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Rho Verity — an executable, version-aware semantic conformance laboratory for the Rholang ecosystem.">
+  <title>Rho Verity — Semantic Conformance Laboratory</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/verity-mark.svg">
+  <link rel="stylesheet" href="./assets/verity.css">
+</head>
+<body>
+  <a class="skip" href="#atlas">Skip to evidence atlas</a>
+  <header class="masthead">
+    <a class="brand" href="#top" aria-label="Rho Verity home"><img src="./assets/verity-mark.svg" width="38" height="38" alt=""><span>rho<span class="brand-accent">verity</span><small>SEMANTIC LABORATORY</small></span></a>
+    <nav aria-label="Sections"><a href="#atlas">Atlas</a><a href="#experiment">Experiment</a><a href="#method">Method</a></nav>
+    <div class="edition"><i></i><span>RESEARCH PREVIEW</span></div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="index-mark">01</span> / CONFORMANCE · REPRODUCIBILITY · PROVENANCE</p>
+        <h1 id="headline">A claim is not<br>its <em>proof.</em></h1>
+        <p class="hero-desc">A version-aware laboratory for the Rholang ecosystem. Inspect the difference between a reference decision, reported runtime behavior and evidence that has yet to be collected.</p>
+        <div class="hero-actions"><a class="btn primary" href="#atlas">Explore the evidence <span aria-hidden="true">↘</span></a><a class="textlink" href="#method">Read the method <span aria-hidden="true">→</span></a></div>
+        <p class="credit">Created by <strong>Aria Fani</strong> <span>·</span> Independent research infrastructure</p>
+      </div>
+      <figure class="hero-figure" aria-labelledby="diagram-caption">
+        <svg viewBox="0 0 488 340" role="img" aria-labelledby="diagram-title diagram-desc">
+          <title id="diagram-title">Three evidence layers converge on a scoped claim</title>
+          <desc id="diagram-desc">A local model, reported observations, and untested runtime cases are separated into three inputs. They converge only through a clearly defined evidence boundary.</desc>
+          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1b2926" stroke-width="1"/></pattern></defs>
+          <rect x="0" y="0" width="488" height="340" fill="url(#grid)"/>
+          <path d="M44 62H441M44 282H441M44 62V282M441 62V282" fill="none" stroke="#34453e" stroke-dasharray="3 7"/>
+          <g class="diagram-lines" fill="none" stroke-width="1.5">
+            <path d="M62 105H166L224 170" stroke="#d4f578"/>
+            <path d="M62 170H224" stroke="#89c8ff"/>
+            <path d="M62 235H166L224 170" stroke="#a9b5b0" stroke-dasharray="5 6"/>
+            <path d="M264 170H416" stroke="#d4f578" stroke-dasharray="4 7"/>
+            <circle cx="244" cy="170" r="52" stroke="#34453e"/>
+            <circle cx="244" cy="170" r="34" stroke="#53725c"/>
+            <path d="M244 118V222M192 170H296" stroke="#34453e"/>
+          </g>
+          <g fill="#d4f578"><circle cx="62" cy="105" r="4"/><circle cx="416" cy="170" r="4"/><path d="M244 152l18 18-18 18-18-18z"/></g>
+          <circle cx="62" cy="170" r="4" fill="#89c8ff"/><circle cx="62" cy="235" r="4" stroke="#a9b5b0" stroke-width="1.5" fill="#0c1412"/>
+          <g fill="#a9b5b0" font-family="monospace" font-size="10" letter-spacing="1"><text x="44" y="46">INPUT / 03 CHANNELS</text><text x="44" y="302">NO INFERENCE WITHOUT PROVENANCE</text><text x="292" y="158" fill="#d4f578">SCOPED CLAIM</text><text x="75" y="93" fill="#d4f578">REFERENCE</text><text x="75" y="158" fill="#89c8ff">REPORTED</text><text x="75" y="223">NOT TESTED</text></g>
+          <text x="244" y="257" text-anchor="middle" fill="#c0cec7" font-family="monospace" font-size="10" letter-spacing="1">EVIDENCE BOUNDARY</text>
+          <circle class="signal" cx="0" cy="0" r="3" fill="#d4f578"><animateMotion dur="5s" repeatCount="indefinite" path="M62 105H166L224 170"/></circle>
+        </svg>
+        <figcaption id="diagram-caption"><span>FIG. 01</span> The evidence boundary <span class="fig-end">ρ / V</span></figcaption>
+      </figure>
+    </section>
+    <section class="ribbon" aria-label="Current corpus summary">
+      <div><span class="counter" id="case-count">—</span><span>CURATED CASES</span></div>
+      <div><span class="counter" id="observation-count">—</span><span>REPORTED OBSERVATIONS</span></div>
+      <div><span class="counter" id="verified-count">—</span><span>REFERENCE EXPECTATIONS MET</span></div>
+      <div><span class="counter">0</span><span>INDEPENDENT RUNTIME RUNS<br>IN THIS PREVIEW</span></div>
+    </section>
+
+    <section class="atlas section" id="atlas" aria-labelledby="atlas-title">
+      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">02</span> / EVIDENCE ATLAS</p><h2 id="atlas-title">Trace the difference.</h2></div><p>Choose a case. Compare its bounded reference result with separately attributed upstream reports. Absence of a report is never treated as success.</p></div>
+      <div class="workspace">
+        <aside class="atlas-list" aria-label="Case selection">
+          <div class="list-controls">
+            <label for="case-search">Find a case</label><input id="case-search" type="search" placeholder="Search title, ID or operation">
+            <label for="case-filter">Evidence filter</label>
+            <select id="case-filter"><option value="all">All cases</option><option value="reported">Has upstream reports</option><option value="unreported">No upstream reports</option><option value="unknown">Reference undecided</option><option value="match">Match guards</option><option value="receive">Receive guards</option></select>
+            <p class="list-count" id="list-count" aria-live="polite"></p>
+          </div>
+          <ul id="case-list" class="case-list"></ul>
+          <p id="empty-list" class="empty" hidden>No matching cases. Try another filter.</p>
+        </aside>
+
+        <div class="case-detail" id="case-detail">
+          <div class="detail-heading"><div><p id="case-id" class="eyebrow">CASE / —</p><h3 id="case-title">Select a case</h3></div><span id="case-site" class="pill neutral">—</span></div>
+          <p id="case-description" class="case-description"></p>
+          <section class="reference-panel" aria-labelledby="local-title">
+            <div class="panel-top"><h4 id="local-title"><span class="dot local"></span> Local reference model</h4><span class="micro">EXECUTED IN THIS BROWSER</span></div>
+            <div class="decision"><span class="decision-glyph" id="reference-glyph" aria-hidden="true">·</span><div><p id="reference-kind" class="decision-kind">—</p><p id="reference-reason" class="reason"></p></div></div>
+            <div class="detail-meta"><span>Declared expectation <strong id="expected-kind">—</strong></span><span id="expected-match" class="pill neutral"></span></div>
+          </section>
+          <section class="observations" aria-labelledby="reported-title">
+            <div class="panel-top"><h4 id="reported-title"><span class="dot reported"></span> Upstream reported</h4><span class="micro">EXTERNAL PROVENANCE</span></div>
+            <div id="observations-list"></div>
+            <p class="boundary-note">Reports describe their own revisions and settings. They are not independent executions by this tool, and a matching kind alone does not establish semantic equivalence.</p>
+          </section>
+          <div class="case-actions"><a class="btn" href="#experiment" id="experiment-link">Open in experiment <span aria-hidden="true">↘</span></a><button type="button" class="btn subtle" id="copy-case">Copy case JSON</button><span id="copy-status" role="status" class="micro"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experiment" id="experiment" aria-labelledby="experiment-title">
+      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">03</span> / REFERENCE EXPERIMENT</p><h2 id="experiment-title">Change the premise.</h2></div><p>Edit the bounded expression tree and environment, evaluate a local decision, and export a self-describing receipt. An edited experiment does not inherit the original case’s reports.</p></div>
+      <div class="experiment-grid">
+        <form id="experiment-form" class="editor" autocomplete="off">
+          <div class="panel-top"><h3>Expression editor</h3><span class="micro" id="editor-origin">SOURCE / —</span></div>
+          <div class="form-row"><div><label for="site">Guard site</label><select id="site"><option value="match">match</option><option value="receive">receive</option></select></div><div><label for="protocol">Protocol</label><select id="protocol"><option value="reference">reference · bounded model</option></select></div></div>
+          <label for="expression">Expression AST <span>JSON</span></label>
+          <textarea id="expression" rows="12" spellcheck="false" maxlength="24000" aria-describedby="syntax-note"></textarea>
+          <label for="environment">Environment <span>JSON object</span></label>
+          <textarea id="environment" rows="4" spellcheck="false" maxlength="12000"></textarea>
+          <p id="syntax-note" class="boundary-note">Accepted operators: lit, var, eq, list, set, contains, concat, sealed. Syntax and resource limits apply; unsupported or underspecified conditions remain undecided.</p>
+          <div class="case-actions"><button type="submit" class="btn primary">Evaluate reference <span aria-hidden="true">↗</span></button><button type="button" class="btn subtle" id="reset-editor">Reset to case</button></div>
+        </form>
+        <section class="experiment-result" aria-labelledby="result-title">
+          <div class="panel-top"><h3 id="result-title">Decision receipt</h3><span class="dot local"></span></div>
+          <div id="experiment-output" role="status" aria-live="polite">
+            <span class="micro">LOCAL REFERENCE MODEL</span>
+            <div class="decision exp-decision"><span class="decision-glyph" id="experiment-glyph" aria-hidden="true">·</span><div><p id="experiment-kind" class="decision-kind">Ready</p><p id="experiment-reason" class="reason">Evaluate an expression to produce a receipt.</p></div></div>
+          </div>
+          <dl class="receipt-meta"><div><dt>Source</dt><dd id="receipt-source">No execution yet</dd></div><div><dt>Site / protocol</dt><dd id="receipt-site">—</dd></div><div><dt>Runtime verification</dt><dd>Not tested</dd></div></dl>
+          <p class="boundary-note">This receipt records a local reference calculation only. It is not a cryptographic attestation, a proof of runtime correspondence, or a consensus safety claim.</p>
+          <button type="button" class="btn" id="export-receipt" disabled>Download receipt <span aria-hidden="true">↓</span></button>
+        </section>
+      </div>
+    </section>
+
+    <section class="section method" id="method" aria-labelledby="method-title">
+      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">04</span> / METHOD &amp; BOUNDARIES</p><h2 id="method-title">Scope before certainty.</h2></div><p>One standard for every implementation. A deliberately small executable model is the start of conformance, not its conclusion.</p></div>
+      <ol class="method-list">
+        <li><span>01</span><div><h3>State the semantics.</h3><p>Every fixture declares a guard site, bounded reference protocol, input expression, environment and expected outcome. Unknown constructs and underspecified policies are not silently treated as false.</p></div><span class="pill local">REFERENCE</span></li>
+        <li><span>02</span><div><h3>Keep evidence attributable.</h3><p>External observations retain a runtime, revision, source and limitations. Historical compatibility is separate from corrected semantics.</p></div><span class="pill reported">REPORTED</span></li>
+        <li><span>03</span><div><h3>Compare like with like.</h3><p>Future independent executions must pin both source and protocol, retain replay evidence, and compare decision, message consumption, cost and state where comparable.</p></div><span class="pill neutral">NOT TESTED</span></li>
+        <li><span>04</span><div><h3>Make the boundary falsifiable.</h3><p>Any mismatch must be minimized and reproducible. The reference model, translation and every runtime remain subject to the same scrutiny.</p></div><span class="pill neutral">RESEARCH DIRECTION</span></li>
+      </ol>
+      <div class="author"><img src="./assets/verity-mark.svg" width="50" height="50" alt=""><div><p class="eyebrow">CREATOR &amp; PROJECT OWNER</p><h3>Aria Fani</h3><p>Independent systems architecture · formal conformance · reproducible engineering</p></div><a class="textlink" href="https://github.com/aixaria0" target="_blank" rel="noopener noreferrer">Public profile ↗</a></div>
+    </section>
+  </main>
+  <footer><span>RHO VERITY / RESEARCH PREVIEW</span><span>Claims remain scoped to evidence.</span><a href="#top">Back to top ↑</a></footer>
+  <noscript><p class="empty">Enable JavaScript to run the local model and inspect the evidence atlas.</p></noscript>
+  <script type="module" src="./src/ui.mjs"></script>
+</body>
+</html>

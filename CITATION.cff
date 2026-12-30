@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you reference Rho Verity, cite the project and identify the exact revision and evidence scope used."
+title: "Rho Verity: Semantic Conformance Laboratory"
+type: software
+authors:
+  - family-names: Fani
+    given-names: Aria
+    alias: aixaria0
+abstract: "An independent, bounded research laboratory for typed guard decisions, versioned semantic conformance and inspectable evidence in Rholang-family concurrent systems."
+keywords:
+  - Rholang
+  - semantic conformance
+  - formal methods
+  - provenance
+  - deterministic replay
+
+
+license: Apache-2.0
+version: 0.1.0
+repository-code: https://github.com/aixaria0/rho-verity

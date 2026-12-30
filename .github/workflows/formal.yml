@@ -1,0 +1,35 @@
+name: Formal evidence
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean 4.12.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.12.0-linux.tar.zst"
+          curl --fail --location --retry 3 --max-time 180 https://github.com/leanprover/lean4/releases/download/v4.12.0/lean-4.12.0-linux.tar.zst -o "$archive"
+          echo "2659fc3bfb3955c118e727346c4d894799c69cfbbc2238f6d625fd4f5ad2d929  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.12.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Check formal source
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | grep -F 'version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114'
+          test -n "$(find formal -maxdepth 1 -name '*.lean' -print -quit)"
+          if grep -REn '(^|[^[:alnum:]_])(sorry|admit|axiom)([^[:alnum:]_]|$)' formal --include='*.lean'; then
+            echo 'Unreviewed proof escape or declaration detected'; exit 1
+          fi
+          for file in formal/*.lean; do lean "$file" | tee -a "$RUNNER_TEMP/formal.log"; done
+          if grep -E 'sorryAx|declaration uses .sorry.' "$RUNNER_TEMP/formal.log"; then exit 1; fi
+          test "$(grep -c "^theorem " formal/Guard.lean)" -eq 20
+          test "$(grep -c "^#print axioms " formal/Guard.lean)" -eq 20
+          test "$(grep -c -E "does not depend on any axioms|depends on axioms:" "$RUNNER_TEMP/formal.log")" -eq 20

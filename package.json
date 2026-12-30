@@ -1,0 +1,23 @@
+{
+  "name": "rho-verity",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A source-pinned, bounded semantic conformance laboratory for Rholang-family systems.",
+  "author": "Aria Fani",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "audit": "node src/cli.mjs audit",
+    "verify": "node src/cli.mjs verify",
+    "serve": "node src/serve.mjs",
+    "test:browser": "node test/browser.mjs"
+  },
+  "exports": {
+    ".": "./src/core.mjs",
+    "./cases": "./src/cases.mjs"
+  }
+}

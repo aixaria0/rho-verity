@@ -1,0 +1,385 @@
+{
+  "schema": "rho-verity/reference-receipt/v1",
+  "scope": "bounded reference model only; reported upstream observations are not executions",
+  "sources": {
+    "src/core.mjs": "3913b4b8a8f65f1592ef13b72794d207feeb2c049be0b0ef53e4fb76005d7043",
+    "src/cases.mjs": "d4fc7670e2f39a51a9ca3f1ca92b4fbb53a7a0ebe0c8977a9c26aa18ae88c8a7",
+    "src/ledger.mjs": "1148146a63154a82dd3a096d498f2be1be7a377272c83745be51148876e7d3dc",
+    "src/cli.mjs": "eceacd43df438916fb945467795710b425fc8bdd96da776ed038e298783a1ecd",
+    "package.json": "ec8166f5f25b2cb0c49610375082cb5185aa3718830e92e6a2d803c7a8c4254d"
+  },
+  "corpusSha256": "0965ab230f3a7b563200b760b5916547558f5c759ca32323af1464a9b54e4834",
+  "results": [
+    {
+      "id": "guard-literal-true",
+      "expected": "holds",
+      "actual": {
+        "kind": "holds",
+        "reason": "predicate-true"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "guard-literal-false",
+      "expected": "does-not-hold",
+      "actual": {
+        "kind": "does-not-hold",
+        "reason": "predicate-false"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "report-match-equality",
+      "expected": "holds",
+      "actual": {
+        "kind": "holds",
+        "reason": "predicate-true"
+      },
+      "pass": true,
+      "reportedObservations": [
+        {
+          "runtime": "F1R3FLY match guard",
+          "revision": "932fd0aec4716f9008d429e1363263f3dc13ec0d",
+          "kind": "holds",
+          "provenance": "reported",
+          "source": "https://github.com/F1R3FLY-io/f1r3node-rust/issues/1540#issuecomment-8173853527",
+          "note": "Reported case a selected the guarded branch. Local binding equality; fixture abstracts the program."
+        }
+      ]
+    },
+    {
+      "id": "report-captured-boolean",
+      "expected": "holds",
+      "actual": {
+        "kind": "holds",
+        "reason": "predicate-true"
+      },
+      "pass": true,
+      "reportedObservations": [
+        {
+          "runtime": "F1R3FLY match guard",
+          "revision": "932fd0aec4716f9008d429e1363263f3dc13ec0d",
+          "kind": "holds",
+          "provenance": "reported",
+          "source": "https://github.com/F1R3FLY-io/f1r3node-rust/issues/1540#issuecomment-8173853527",
+          "note": "Reported case b selected the guarded branch."
+        }
+      ]
+    },
+    {
+      "id": "report-contains",
+      "expected": "holds",
+      "actual": {
+        "kind": "holds",
+        "reason": "predicate-true"
+      },
+      "pass": true,
+      "reportedObservations": [
+        {
+          "runtime": "F1R3FLY match guard",
+          "revision": "932fd0aec4716f9008d429e1363263f3dc13ec0d",
+          "kind": "does-not-hold",
+          "provenance": "reported",
+          "source": "https://github.com/F1R3FLY-io/f1r3node-rust/issues/1540#issuecomment-8173853527",
+          "note": "Reported case c took the alternative although membership was true; no diagnostic was reported. This describes the observed branch, not the internal Boolean value."
+        }
+      ]
+    },
+    {
+      "id": "report-concat",
+      "expected": "holds",
+      "actual": {
+        "kind": "holds",
+        "reason": "predicate-true"
+      },
+      "pass": true,
+      "reportedObservations": [
+        {
+          "runtime": "F1R3FLY match guard",
+          "revision": "932fd0aec4716f9008d429e1363263f3dc13ec0d",
+          "kind": "does-not-hold",
+          "provenance": "reported",
+          "source": "https://github.com/F1R3FLY-io/f1r3node-rust/issues/1540#issuecomment-8173853527",
+          "note": "Reported case d took the alternative although the list expression was true; no diagnostic was reported."
+        }
+      ]
+    },
+    {
+      "id": "report-ordinary-control",
+      "expected": "holds",
+      "actual": {
+        "kind": "holds",
+        "reason": "predicate-true"
+      },
+      "pass": true,
+      "reportedObservations": [
+        {
+          "runtime": "F1R3FLY ordinary reducer control (outside guard)",
+          "revision": "932fd0aec4716f9008d429e1363263f3dc13ec0d",
+          "kind": "holds",
+          "provenance": "reported",
+          "source": "https://github.com/F1R3FLY-io/f1r3node-rust/issues/1540#issuecomment-8173853527",
+          "note": "Reported case e evaluated membership outside a guard and matched true. This is a separate site control, not a guard verdict."
+        }
+      ]
+    },
+    {
+      "id": "report-capture-legacy",
+      "expected": "holds",
+      "actual": {
+        "kind": "holds",
+        "reason": "predicate-true"
+      },
+      "pass": true,
+      "reportedObservations": [
+        {
+          "runtime": "F1R3FLY legacy receive",
+          "revision": "ca28a7cff57e6aa8da25a7c448ac896525d8877e",
+          "kind": "does-not-hold",
+          "provenance": "reported",
+          "source": "https://github.com/F1R3FLY-io/f1r3node-rust/blob/575e9d9e98e9786ed273b57335e3a1358b1cdb8c/docs/f1r3lang-ca/decisions/W-2.md",
+          "note": "W-2 decision 2 records an actual probe that did not fire. Legacy state-root preservation was intentional; this is a historical behavior witness, not a current release claim."
+        }
+      ]
+    },
+    {
+      "id": "report-capture-new",
+      "expected": "holds",
+      "actual": {
+        "kind": "holds",
+        "reason": "predicate-true"
+      },
+      "pass": true,
+      "reportedObservations": [
+        {
+          "runtime": "F1R3FLY integration (new-protocol settings)",
+          "revision": "575e9d9e98e9786ed273b57335e3a1358b1cdb8c",
+          "kind": "holds",
+          "provenance": "reported",
+          "source": "https://github.com/rhovision-org/js2rho/blob/1feffd9060174ec56486213856431e4be74eb36f/docs/f1r3lang.md#how-it-was-checked",
+          "note": "Pinned translator report says both interpreters printed matching results for its test suite, including the scoped equality control in guards.rho. This projects that observed receive; it is not the identical legacy numeric probe."
+        }
+      ]
+    },
+    {
+      "id": "match-equality-false",
+      "expected": "does-not-hold",
+      "actual": {
+        "kind": "does-not-hold",
+        "reason": "predicate-false"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "receive-equality-false",
+      "expected": "does-not-hold",
+      "actual": {
+        "kind": "does-not-hold",
+        "reason": "predicate-false"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "match-text-equal",
+      "expected": "holds",
+      "actual": {
+        "kind": "holds",
+        "reason": "predicate-true"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "match-text-mismatch",
+      "expected": "does-not-hold",
+      "actual": {
+        "kind": "does-not-hold",
+        "reason": "predicate-false"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "match-type-mismatch",
+      "expected": "undecided",
+      "actual": {
+        "kind": "undecided",
+        "reason": "type-mismatch"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "match-unbound-variable",
+      "expected": "undecided",
+      "actual": {
+        "kind": "undecided",
+        "reason": "unbound-variable"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "match-nonboolean",
+      "expected": "undecided",
+      "actual": {
+        "kind": "undecided",
+        "reason": "non-boolean-guard"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "receive-captured-false",
+      "expected": "does-not-hold",
+      "actual": {
+        "kind": "does-not-hold",
+        "reason": "predicate-false"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "set-membership-negative",
+      "expected": "does-not-hold",
+      "actual": {
+        "kind": "does-not-hold",
+        "reason": "predicate-false"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "set-membership-empty",
+      "expected": "does-not-hold",
+      "actual": {
+        "kind": "does-not-hold",
+        "reason": "predicate-false"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "set-equality-unordered",
+      "expected": "holds",
+      "actual": {
+        "kind": "holds",
+        "reason": "predicate-true"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "set-equality-duplicates",
+      "expected": "holds",
+      "actual": {
+        "kind": "holds",
+        "reason": "predicate-true"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "list-equality-order",
+      "expected": "does-not-hold",
+      "actual": {
+        "kind": "does-not-hold",
+        "reason": "predicate-false"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "list-identity-empty",
+      "expected": "holds",
+      "actual": {
+        "kind": "holds",
+        "reason": "predicate-true"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "list-concat-negative",
+      "expected": "does-not-hold",
+      "actual": {
+        "kind": "does-not-hold",
+        "reason": "predicate-false"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "concat-incompatible",
+      "expected": "undecided",
+      "actual": {
+        "kind": "undecided",
+        "reason": "type-mismatch"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "contains-invalid-collection",
+      "expected": "undecided",
+      "actual": {
+        "kind": "undecided",
+        "reason": "type-mismatch"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "sealed-receive-unspecified",
+      "expected": "undecided",
+      "actual": {
+        "kind": "undecided",
+        "reason": "sealed-policy-unspecified"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "sealed-match-unspecified",
+      "expected": "undecided",
+      "actual": {
+        "kind": "undecided",
+        "reason": "sealed-policy-unspecified"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "unknown-expression",
+      "expected": "undecided",
+      "actual": {
+        "kind": "undecided",
+        "reason": "unsupported-op"
+      },
+      "pass": true,
+      "reportedObservations": []
+    },
+    {
+      "id": "invalid-literal",
+      "expected": "undecided",
+      "actual": {
+        "kind": "undecided",
+        "reason": "invalid-literal"
+      },
+      "pass": true,
+      "reportedObservations": []
+    }
+  ],
+  "summary": {
+    "referenceCases": 30,
+    "referencePassed": 30,
+    "referenceFailed": 0,
+    "upstreamReportedObservations": 7,
+    "upstreamExecutions": 0
+  },
+  "receiptSha256": "fafe7e7ba1bbe5b7d65eb4bcbe9487854fefdf354915ebfda109069ede174979"
+}

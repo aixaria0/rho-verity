@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460" role="img" aria-labelledby="title description">
+<title id="title">Rho Verity — Semantic conformance laboratory</title><desc id="description">An abstract diagram connecting reference semantics, observed outcomes and scoped evidence. Aria Fani, project creator.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#131a1c"/><stop offset="1" stop-color="#0b1011"/></linearGradient><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#293638" stroke-opacity=".48"/></pattern><linearGradient id="line" x2="1"><stop stop-color="#b6e877"/><stop offset="1" stop-color="#5aada2"/></linearGradient></defs>
+<rect width="1280" height="460" rx="14" fill="url(#bg)"/><rect x="1" y="1" width="1278" height="458" rx="14" fill="none" stroke="#3b4e4c"/><rect x="725" y="1" width="554" height="458" rx="14" fill="url(#grid)"/>
+<path d="M50 49h118" stroke="#bce58c" stroke-width="2"/><text x="50" y="79" fill="#bce58c" font-family="monospace" font-size="15" letter-spacing="3">RESEARCH SYSTEM / 01</text>
+<text x="49" y="196" fill="#f3f5e9" font-family="Georgia,serif" font-size="89" letter-spacing="-5">Rho Verity</text>
+<text x="54" y="246" fill="#b8c5bd" font-family="sans-serif" font-size="25">Semantic conformance laboratory</text>
+<text x="54" y="292" fill="#a5b4ac" font-family="monospace" font-size="17">SPECIFY  /  OBSERVE  /  FALSIFY  /  VERIFY</text>
+<path d="M54 329h568" stroke="#354341"/><text x="54" y="368" font-family="sans-serif" font-size="18" fill="#e1e9e0">Created and directed by Aria Fani</text><text x="54" y="402" font-family="monospace" font-size="13" fill="#9ba9a4">INDEPENDENT RESEARCH PREVIEW</text>
+<g stroke="url(#line)" fill="none" stroke-width="2"><path d="M778 151H914L989 230 914 309H778"/><path d="M989 230H1177"/><path d="M989 230V110M989 230V350" stroke-dasharray="5 6" opacity=".65"/></g>
+<g fill="#111a1a" stroke="#afd887" stroke-width="1.5"><rect x="758" y="125" width="155" height="52" rx="5"/><rect x="758" y="283" width="155" height="52" rx="5"/><rect x="970" y="207" width="38" height="46" rx="8"/><rect x="1059" y="204" width="160" height="52" rx="5"/></g>
+<g fill="#e1e9df" font-family="monospace" font-size="14" text-anchor="middle"><text x="835" y="157">REFERENCE</text><text x="835" y="315">OBSERVATION</text><text x="989" y="235">≟</text><text x="1139" y="236">EVIDENCE</text></g>
+<g fill="#6ba6a0" font-family="monospace" font-size="12" text-anchor="middle"><text x="989" y="99">TYPE</text><text x="989" y="369">PROVENANCE</text></g><circle cx="989" cy="110" r="3" fill="#bce58c"/><circle cx="989" cy="350" r="3" fill="#bce58c"/>
+<text x="1218" y="420" fill="#8b9b93" font-family="monospace" font-size="12" text-anchor="end">EVIDENCE BEFORE ASSERTION</text></svg>

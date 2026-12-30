@@ -1,0 +1,26 @@
+name: Reference evidence
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify executable reference and committed receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TOOL_CACHE/node/$(ls "$RUNNER_TOOL_CACHE/node" | grep '^24\.' | sort -V | tail -1)/x64/bin:$PATH"
+          node --version
+          npm test
+          npm run verify -- evidence/reference-run.json
+          npm run audit -- --out "$RUNNER_TEMP/rho-verity-replayed.json"
+          cmp evidence/reference-run.json "$RUNNER_TEMP/rho-verity-replayed.json"
+          node --check src/ui.mjs
+          export CHROMIUM="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROMIUM"
+          npm run test:browser
