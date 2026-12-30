@@ -19,7 +19,7 @@ flowchart TB
     C --> R --> A --> W
     C --> U --> A
     L -. "stated propositions, not refinement" .-> A
-    F["Future isolated runtime adapters"] -. "fresh observed records" .-> A
+    F["Isolated common-subset runtime adapters"] -. "fresh observed records" .-> A
 ```
 
 | Component | Responsibility |
@@ -73,9 +73,9 @@ An empty observation list means no upstream observation attached, not failure an
 3. **Provenance boundary:** upstream observations remain attributed reports. Source links are references, not executable inputs.
 4. **Formal boundary:** Lean propositions are checked against Lean definitions and hypotheses. Neither model coverage nor runtime refinement is automatically established.
 5. **Presentation boundary:** UI labels preserve evidence category. Rendering cannot turn a report into an executed experiment.
-6. **Execution boundary:** current work is local. Future adapters must run explicitly authorized binaries in isolated environments rather than query or modify live networks.
+6. **Execution boundary:** the baseline runs source-pinned offline adapters in disposable hosted environments, never live networks. Future extension-specific adapters must preserve the same boundary.
 
-## Future adapter contract
+## Adapter contract
 
 An adapter should provide a separately versioned manifest of runtime/build identity, protocol-selection mechanism, configuration, local command, fixture translation, admissible inputs and observed output schema. Every execution should emit raw observations and provenance before normalization.
 

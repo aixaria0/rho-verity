@@ -1,0 +1,2 @@
+"RV_SET_MEMBER_ABSENT_PASS"
+Estimated deploy cost: Cost { value: 566, operation: "subtraction" }

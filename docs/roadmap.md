@@ -6,7 +6,7 @@ Each phase closes a defined evidentiary gap. A roadmap entry is not a release cl
 |---|---|---|
 | 0 — Reference seed | Finite reference evaluator, typed decisions, source-linked cases, browser atlas, audit surface and Lean decision model | Reproducible local reference checks; links and scope labels inspected; no false runtime claims |
 | 1 — Evidence contract | Stable schemas, versioned case identities, normalization policy and receipt format | Identical canonical records produce stable identity; invalid or incomplete provenance is rejected or labeled |
-| 2 — Isolated runtime adapters | Local source-pinned Rholo, F1R3FLY and translator adapters for a common admissible subset | Exact build identities, raw outputs, explicit protocol and compatibility assumptions, replayable commands |
+| 2 — Isolated runtime adapters | Local source-pinned Rholo and F1R3FLY common-subset baseline: 24 completed executions; translator lane remains planned | Exact build identities, raw outputs, explicit protocol and compatibility assumptions, replayable commands |
 | 3 — Differential semantics | Negative witnesses, metamorphic relations and bounded enumeration | Agreed observation relation, cases for unknown and unsupported behavior, smallest counterexamples retained |
 | 4 — Replay and accounting | Version-aware comparison of guards, message consumption, charges and state projections | Recorded activation, replay and historical compatibility evidence; non-comparable roots remain explicitly incomparable |
 | 5 — Formal refinement | Stronger connection between implementation outcomes and the model | Checked refinement propositions or clearly bounded conformance witnesses, explicit assumptions |

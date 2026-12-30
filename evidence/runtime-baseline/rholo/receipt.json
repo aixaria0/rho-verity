@@ -1,0 +1,241 @@
+{
+  "schema": "rho-verity/runtime-receipt/v1",
+  "engine": "rholo",
+  "targetRepository": "rhovision-org/rholo",
+  "sourceRevision": "54bcb4c041f63dd7fbd5042de56acbf610bf3f8d",
+  "binarySha256": "3a47f361ce7a753b9fb7491ff336ab98cdf9543a9323baf746be8f79e07a43f7",
+  "sourceHeadVerified": true,
+  "scope": "plain-rholang-common-subset",
+  "corpusSha256": "2b51a88d6631256c4643017f2ae7287199ceec98e6dfcd1c0c7f1254a456ac35",
+  "observationBoundary": "local stdout marker and process completion only; not state root, cost equivalence, or consensus",
+  "rows": [
+    {
+      "id": "stdout-control",
+      "programSha256": "934e90df7d2d10dc0a9f18b0380cf28994fb921660aff442640a723fa4d72225",
+      "expectedMarkers": [
+        "RV_STDOUT_CONTROL_PASS"
+      ],
+      "processExit": 0,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "9be9870964e8c5d1f74c935fc832c1f962493d0b5932507f9971f59d469f1fd6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": {
+        "kind": "observed-pass",
+        "reason": "exact-markers-and-normal-completion",
+        "markers": [
+          "RV_STDOUT_CONTROL_PASS"
+        ]
+      }
+    },
+    {
+      "id": "literal-true",
+      "programSha256": "20b9ababc9465a10a262d3fdc3b0d5f545625c14979b6eaced37a936fd5e7263",
+      "expectedMarkers": [
+        "RV_LITERAL_TRUE_PASS"
+      ],
+      "processExit": 0,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "f9c1a001d3f96ef58933a6fdf0fc25a4a046ffb3a186f6f1a0d12ae662258ab6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": {
+        "kind": "observed-pass",
+        "reason": "exact-markers-and-normal-completion",
+        "markers": [
+          "RV_LITERAL_TRUE_PASS"
+        ]
+      }
+    },
+    {
+      "id": "literal-false",
+      "programSha256": "f433c31420440fd9e970871096bcc63bf6e98849a94b2c192748e55b82c2af9e",
+      "expectedMarkers": [
+        "RV_LITERAL_FALSE_PASS"
+      ],
+      "processExit": 0,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "d0111dafa0db753672384300871bd74bf15fe65f5002de2274723c61aff5f8bf",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": {
+        "kind": "observed-pass",
+        "reason": "exact-markers-and-normal-completion",
+        "markers": [
+          "RV_LITERAL_FALSE_PASS"
+        ]
+      }
+    },
+    {
+      "id": "integer-equality",
+      "programSha256": "a02e326feaec3d8b6478313fa2a5f8d8d77c028c11b29dc7d93a3acc12e8a591",
+      "expectedMarkers": [
+        "RV_INTEGER_EQUALITY_PASS"
+      ],
+      "processExit": 0,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "89db9cf2227f7a210a628fbb4bf5064f6c578d8a37184651ad5e23475c1f55c8",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": {
+        "kind": "observed-pass",
+        "reason": "exact-markers-and-normal-completion",
+        "markers": [
+          "RV_INTEGER_EQUALITY_PASS"
+        ]
+      }
+    },
+    {
+      "id": "integer-inequality",
+      "programSha256": "3c6302fa5a9c22c3037889d736875866a2f663ae53f78bfdd3547f0b59102efd",
+      "expectedMarkers": [
+        "RV_INTEGER_INEQUALITY_PASS"
+      ],
+      "processExit": 0,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "de71d5a4adeff820f0e92c0593b150123742dc32943c9ba09f7e66cebf2b4055",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": {
+        "kind": "observed-pass",
+        "reason": "exact-markers-and-normal-completion",
+        "markers": [
+          "RV_INTEGER_INEQUALITY_PASS"
+        ]
+      }
+    },
+    {
+      "id": "list-concat",
+      "programSha256": "2f72365f7406c3985ef12e3a4698f8e14a921c69f3aef3f96b45837248649de1",
+      "expectedMarkers": [
+        "RV_LIST_CONCAT_PASS"
+      ],
+      "processExit": 0,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "60f862d87b7043b3403fe3bc8f54b1a42bcbc8940784059c2fee4c3e1984cd20",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": {
+        "kind": "observed-pass",
+        "reason": "exact-markers-and-normal-completion",
+        "markers": [
+          "RV_LIST_CONCAT_PASS"
+        ]
+      }
+    },
+    {
+      "id": "list-order",
+      "programSha256": "91ce1960bd1f25368ade7ba96e045c7ce4df815c3f0f6eaab8c8d7aa24389bfb",
+      "expectedMarkers": [
+        "RV_LIST_ORDER_PASS"
+      ],
+      "processExit": 0,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "dec2ade769ceddf7c664f42e165a10fa076a693b40071b073e410169dec73c15",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": {
+        "kind": "observed-pass",
+        "reason": "exact-markers-and-normal-completion",
+        "markers": [
+          "RV_LIST_ORDER_PASS"
+        ]
+      }
+    },
+    {
+      "id": "list-length",
+      "programSha256": "bd0906d423393839f5de4a9526ac26f9cfd92e705c5f05dc3fabf9ab75693abe",
+      "expectedMarkers": [
+        "RV_LIST_LENGTH_PASS"
+      ],
+      "processExit": 0,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "b78a532e97d90b95df7c5dd8196c440010fa502679e2fce987bd547fbd60d87a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": {
+        "kind": "observed-pass",
+        "reason": "exact-markers-and-normal-completion",
+        "markers": [
+          "RV_LIST_LENGTH_PASS"
+        ]
+      }
+    },
+    {
+      "id": "set-member-present",
+      "programSha256": "b66834b674c0c98cee1ff3dedd712ec47ad4df6ccd34f47935e4f1fd1a153afa",
+      "expectedMarkers": [
+        "RV_SET_MEMBER_PRESENT_PASS"
+      ],
+      "processExit": 0,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "5b8f5d1b35c522fe04cbb4beac3eec5041385546b656f5d07a8dfbc2b6cea6fa",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": {
+        "kind": "observed-pass",
+        "reason": "exact-markers-and-normal-completion",
+        "markers": [
+          "RV_SET_MEMBER_PRESENT_PASS"
+        ]
+      }
+    },
+    {
+      "id": "set-member-absent",
+      "programSha256": "d612852bd833cf2a569dd70c9e0215e6760eee445c517e5b0ef6fe3e3020a2e3",
+      "expectedMarkers": [
+        "RV_SET_MEMBER_ABSENT_PASS"
+      ],
+      "processExit": 0,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "e324176803bf7485d493b44d952520386f7716575af594576234c19e895bfd05",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": {
+        "kind": "observed-pass",
+        "reason": "exact-markers-and-normal-completion",
+        "markers": [
+          "RV_SET_MEMBER_ABSENT_PASS"
+        ]
+      }
+    },
+    {
+      "id": "capture-equal",
+      "programSha256": "139035af564eda5882c7f14ca2c628987460909848725144548322ab6867ae87",
+      "expectedMarkers": [
+        "RV_CAPTURE_EQUAL_PASS"
+      ],
+      "processExit": 0,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "f0009abc315d760245cc9e9ab5b64e62870aec27d9c3de4d6d34b2b74b24cb07",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": {
+        "kind": "observed-pass",
+        "reason": "exact-markers-and-normal-completion",
+        "markers": [
+          "RV_CAPTURE_EQUAL_PASS"
+        ]
+      }
+    },
+    {
+      "id": "capture-unequal",
+      "programSha256": "c1d87fe5334ae5b04097b096c43cd8fa7a57d3c5fb56d2ee9c6ec60bc83433d7",
+      "expectedMarkers": [
+        "RV_CAPTURE_UNEQUAL_PASS"
+      ],
+      "processExit": 0,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "b2efc1dcd676a31dda8064eefb6555ad95ee054188936bb6ac6b0ebf783da6a1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": {
+        "kind": "observed-pass",
+        "reason": "exact-markers-and-normal-completion",
+        "markers": [
+          "RV_CAPTURE_UNEQUAL_PASS"
+        ]
+      }
+    }
+  ]
+}

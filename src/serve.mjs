@@ -7,7 +7,8 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const allowed=new Map([
   ['/','index.html'],['/index.html','index.html'],
   ['/assets/verity.css','assets/verity.css'],['/assets/verity-mark.svg','assets/verity-mark.svg'],
-  ['/src/ui.mjs','src/ui.mjs'],['/src/core.mjs','src/core.mjs'],['/src/cases.mjs','src/cases.mjs']
+  ['/src/ui.mjs','src/ui.mjs'],['/src/core.mjs','src/core.mjs'],['/src/cases.mjs','src/cases.mjs'],
+  ['/src/runtime-ui.mjs','src/runtime-ui.mjs'],['/src/runtime-evidence.mjs','src/runtime-evidence.mjs']
 ]);
 const mime={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',svg:'image/svg+xml',mjs:'text/javascript; charset=utf-8'};
 export function createPreviewServer() {

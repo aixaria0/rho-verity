@@ -1,0 +1,2 @@
+"RV_LITERAL_TRUE_PASS"
+Estimated deploy cost: Cost { value: 432, operation: "subtraction" }

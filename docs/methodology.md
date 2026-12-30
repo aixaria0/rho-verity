@@ -56,7 +56,7 @@ A report with an approximate revision remains an approximate report. Never subst
 
 The register preserves conflicting and negative observations; change or supersede them with explicit provenance rather than deleting them to improve aggregate success. Do not equate reports from multiple locations to independent witnesses if they cite the same original run.
 
-## 5. Comparative experiments (future adapter phase)
+## 5. Comparative experiments (common-subset baseline and future extensions)
 
 For a claim about a production behavior, pre-register:
 

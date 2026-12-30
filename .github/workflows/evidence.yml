@@ -24,3 +24,4 @@ jobs:
           export CHROMIUM="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
           test -n "$CHROMIUM"
           npm run test:browser
+          npm run test:runtime-ui

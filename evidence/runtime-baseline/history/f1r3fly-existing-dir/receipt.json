@@ -1,0 +1,205 @@
+{
+  "schema": "rho-verity/runtime-receipt/v1",
+  "engine": "f1r3fly",
+  "targetRepository": "F1R3FLY-io/f1r3node-rust",
+  "sourceRevision": "49961f44dcf23d65d7510c17d9fd5e75ffbfa149",
+  "binarySha256": "fb70fa9a66cb18cb4d1d059a633fff4d7f55bdbe3b45d53db4b8fae78eb1cb8b",
+  "sourceHeadVerified": true,
+  "scope": "plain-rholang-common-subset",
+  "corpusSha256": "2b51a88d6631256c4643017f2ae7287199ceec98e6dfcd1c0c7f1254a456ac35",
+  "observationBoundary": "local stdout marker and process completion only; not state root, cost equivalence, or consensus",
+  "rows": [
+    {
+      "id": "stdout-control",
+      "programSha256": "934e90df7d2d10dc0a9f18b0380cf28994fb921660aff442640a723fa4d72225",
+      "expectedMarkers": [
+        "RV_STDOUT_CONTROL_PASS"
+      ],
+      "processExit": 101,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "ecbde23924cc29fdc44910c887188374dc846334bbc33877c4d573e9b7b9e758",
+      "result": {
+        "kind": "inconclusive",
+        "reason": "nonzero-exit"
+      }
+    },
+    {
+      "id": "literal-true",
+      "programSha256": "20b9ababc9465a10a262d3fdc3b0d5f545625c14979b6eaced37a936fd5e7263",
+      "expectedMarkers": [
+        "RV_LITERAL_TRUE_PASS"
+      ],
+      "processExit": 101,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "8da77cc94933bee922252eb3cd35f2c07a679138a8ce1f31c51c7f0e6605f03a",
+      "result": {
+        "kind": "inconclusive",
+        "reason": "nonzero-exit"
+      }
+    },
+    {
+      "id": "literal-false",
+      "programSha256": "f433c31420440fd9e970871096bcc63bf6e98849a94b2c192748e55b82c2af9e",
+      "expectedMarkers": [
+        "RV_LITERAL_FALSE_PASS"
+      ],
+      "processExit": 101,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "172d945156ea2a878a5c260425b8dced4a776c1ea96c53d89d01efdc9be948c7",
+      "result": {
+        "kind": "inconclusive",
+        "reason": "nonzero-exit"
+      }
+    },
+    {
+      "id": "integer-equality",
+      "programSha256": "a02e326feaec3d8b6478313fa2a5f8d8d77c028c11b29dc7d93a3acc12e8a591",
+      "expectedMarkers": [
+        "RV_INTEGER_EQUALITY_PASS"
+      ],
+      "processExit": 101,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "fc2c902f7e0124ed02d7fd92418a7ff801176d728f38a7824966781a893177cf",
+      "result": {
+        "kind": "inconclusive",
+        "reason": "nonzero-exit"
+      }
+    },
+    {
+      "id": "integer-inequality",
+      "programSha256": "3c6302fa5a9c22c3037889d736875866a2f663ae53f78bfdd3547f0b59102efd",
+      "expectedMarkers": [
+        "RV_INTEGER_INEQUALITY_PASS"
+      ],
+      "processExit": 101,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "557fc7796f44f57e343761cceea4feb6ab0ed4e9305d6d26c94756b7d6424951",
+      "result": {
+        "kind": "inconclusive",
+        "reason": "nonzero-exit"
+      }
+    },
+    {
+      "id": "list-concat",
+      "programSha256": "2f72365f7406c3985ef12e3a4698f8e14a921c69f3aef3f96b45837248649de1",
+      "expectedMarkers": [
+        "RV_LIST_CONCAT_PASS"
+      ],
+      "processExit": 101,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "841300506e53f6e37fe4dce695d7299b9753204192f9469860f04b0c62e5a71b",
+      "result": {
+        "kind": "inconclusive",
+        "reason": "nonzero-exit"
+      }
+    },
+    {
+      "id": "list-order",
+      "programSha256": "91ce1960bd1f25368ade7ba96e045c7ce4df815c3f0f6eaab8c8d7aa24389bfb",
+      "expectedMarkers": [
+        "RV_LIST_ORDER_PASS"
+      ],
+      "processExit": 101,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "9247dd49be2b2e544887bf39dbd40e019930262c99f5a6394a467620f7747a02",
+      "result": {
+        "kind": "inconclusive",
+        "reason": "nonzero-exit"
+      }
+    },
+    {
+      "id": "list-length",
+      "programSha256": "bd0906d423393839f5de4a9526ac26f9cfd92e705c5f05dc3fabf9ab75693abe",
+      "expectedMarkers": [
+        "RV_LIST_LENGTH_PASS"
+      ],
+      "processExit": 101,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "67fed9a92d26ea9d053a1b5391a034e91ec38991a2552ac18fe8919a5a104e36",
+      "result": {
+        "kind": "inconclusive",
+        "reason": "nonzero-exit"
+      }
+    },
+    {
+      "id": "set-member-present",
+      "programSha256": "b66834b674c0c98cee1ff3dedd712ec47ad4df6ccd34f47935e4f1fd1a153afa",
+      "expectedMarkers": [
+        "RV_SET_MEMBER_PRESENT_PASS"
+      ],
+      "processExit": 101,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "18c7fdae0a52625717a453a1ac3339787c77d36d0bed58e9f2b3cc5745e38905",
+      "result": {
+        "kind": "inconclusive",
+        "reason": "nonzero-exit"
+      }
+    },
+    {
+      "id": "set-member-absent",
+      "programSha256": "d612852bd833cf2a569dd70c9e0215e6760eee445c517e5b0ef6fe3e3020a2e3",
+      "expectedMarkers": [
+        "RV_SET_MEMBER_ABSENT_PASS"
+      ],
+      "processExit": 101,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "1f0693acab66e0b6b056880591af911842c4312ea21246e0f0fd9d9d06acb1f9",
+      "result": {
+        "kind": "inconclusive",
+        "reason": "nonzero-exit"
+      }
+    },
+    {
+      "id": "capture-equal",
+      "programSha256": "139035af564eda5882c7f14ca2c628987460909848725144548322ab6867ae87",
+      "expectedMarkers": [
+        "RV_CAPTURE_EQUAL_PASS"
+      ],
+      "processExit": 101,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "7cab9eda3cd08b8b9f0f6a60d471a77bb379117dda203016fa7c154511fffd28",
+      "result": {
+        "kind": "inconclusive",
+        "reason": "nonzero-exit"
+      }
+    },
+    {
+      "id": "capture-unequal",
+      "programSha256": "c1d87fe5334ae5b04097b096c43cd8fa7a57d3c5fb56d2ee9c6ec60bc83433d7",
+      "expectedMarkers": [
+        "RV_CAPTURE_UNEQUAL_PASS"
+      ],
+      "processExit": 101,
+      "processSignal": null,
+      "processError": null,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "9465ab401517adca3b9456d411bdcf95fd6b9a7a5fb738567cf12d5d2ec170cb",
+      "result": {
+        "kind": "inconclusive",
+        "reason": "nonzero-exit"
+      }
+    }
+  ]
+}

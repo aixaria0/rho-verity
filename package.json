@@ -1,6 +1,6 @@
 {
   "name": "rho-verity",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "A source-pinned, bounded semantic conformance laboratory for Rholang-family systems.",
@@ -14,7 +14,8 @@
     "audit": "node src/cli.mjs audit",
     "verify": "node src/cli.mjs verify",
     "serve": "node src/serve.mjs",
-    "test:browser": "node test/browser.mjs"
+    "test:browser": "node test/browser.mjs",
+    "test:runtime-ui": "node test/runtime-ui-browser.mjs"
   },
   "exports": {
     ".": "./src/core.mjs",

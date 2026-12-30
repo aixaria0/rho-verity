@@ -1,0 +1,5 @@
+
+thread 'main' (9841) panicked at rspace++/src/rspace/shared/rspace_store_manager.rs:103:17:
+
+Failed to open database: rspace-history
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

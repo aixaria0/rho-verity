@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/aixaria0/rho-verity/actions/runs/52651807371",
+  "headSha": "a8ba82558f94158cf6e074202d3a72f5871da4ec",
+  "jobs": {
+    "rholo": "https://github.com/aixaria0/rho-verity/actions/runs/52651807371/job/162938624024",
+    "f1r3fly": "https://github.com/aixaria0/rho-verity/actions/runs/52651807371/job/162938623771"
+  },
+  "targetManifestSha256": "f6d0419d8849d460cdb59eec3b430e60f2401a03975a118b1b14b223dcd947f7",
+  "corpusSha256": "2b51a88d6631256c4643017f2ae7287199ceec98e6dfcd1c0c7f1254a456ac35"
+}

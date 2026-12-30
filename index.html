@@ -13,7 +13,7 @@
   <a class="skip" href="#atlas">Skip to evidence atlas</a>
   <header class="masthead">
     <a class="brand" href="#top" aria-label="Rho Verity home"><img src="./assets/verity-mark.svg" width="38" height="38" alt=""><span>rho<span class="brand-accent">verity</span><small>SEMANTIC LABORATORY</small></span></a>
-    <nav aria-label="Sections"><a href="#atlas">Atlas</a><a href="#experiment">Experiment</a><a href="#method">Method</a></nav>
+    <nav aria-label="Sections"><a href="#atlas">Atlas</a><a href="#experiment">Experiment</a><a href="#runtime" aria-label="Runtime comparison">Runtime</a><a href="#method">Method</a></nav>
     <div class="edition"><i></i><span>RESEARCH PREVIEW</span></div>
   </header>
   <main id="top">
@@ -54,7 +54,7 @@
       <div><span class="counter" id="case-count">—</span><span>CURATED CASES</span></div>
       <div><span class="counter" id="observation-count">—</span><span>REPORTED OBSERVATIONS</span></div>
       <div><span class="counter" id="verified-count">—</span><span>REFERENCE EXPECTATIONS MET</span></div>
-      <div><span class="counter">0</span><span>INDEPENDENT RUNTIME RUNS<br>IN THIS PREVIEW</span></div>
+      <div><span class="counter" id="runtime-count">—</span><span>RUNTIME COMPARISON CASES<br>WITH RECORDED EVIDENCE</span></div>
     </section>
 
     <section class="atlas section" id="atlas" aria-labelledby="atlas-title">
@@ -115,12 +115,35 @@
       </div>
     </section>
 
+    <section class="section runtime" id="runtime" aria-labelledby="runtime-title">
+      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">04</span> / RUNTIME COMPARISON</p><h2 id="runtime-title">Compare what runs.</h2></div><p>Two separately executed runtime lanes, one closed corpus and an observable boundary. The comparison records stdout control outcomes, not language superiority.</p></div>
+      <div class="runtime-frame">
+        <div class="runtime-boundary"><div><p class="eyebrow">EXECUTION SCOPE / COMMON SUBSET</p><h3>Plain Rholang controls</h3><p>12 original, closed probes covering ordinary output, conditions, collections and captured values. Native <code>where</code> guards, replay, charging, state-root equivalence and network behavior are outside this scope.</p></div><span class="pill neutral" id="runtime-status">PENDING VERIFIED RUNS</span></div>
+        <div class="runtime-pending" id="runtime-pending" role="status">
+          <div class="runtime-lane pending"><span class="micro">LANE / RH</span><h4>Rholo</h4><span class="runtime-track"></span><p>Awaiting execution evidence.</p></div>
+          <div class="runtime-pending-center"><span class="runtime-pending-glyph" aria-hidden="true">◇</span><p id="runtime-pending-message">No verified comparison record attached.</p><span class="micro">NO OUTCOME INFERRED</span></div>
+          <div class="runtime-lane pending"><span class="micro">LANE / F1</span><h4>F1R3FLY</h4><span class="runtime-track"></span><p>Awaiting execution evidence.</p></div>
+        </div>
+        <div id="runtime-results" hidden>
+          <div class="runtime-runbar"><div><p class="micro">WORKFLOW EXECUTION</p><a id="runtime-run-link" class="source-link" target="_blank" rel="noopener noreferrer">Open run record ↗</a> · <a class="source-link" href="https://github.com/aixaria0/rho-verity/tree/main/evidence/runtime-baseline" target="_blank" rel="noopener noreferrer">Durable evidence ↗</a></div><div><p class="micro">WORKFLOW HEAD</p><code id="runtime-head"></code></div></div>
+          <div class="runtime-provenance" id="runtime-provenance"></div>
+          <div class="runtime-summary" id="runtime-summary" aria-label="Comparison census"></div>
+          <div class="runtime-controls"><div><p class="eyebrow">OUTCOME MATRIX</p><p class="boundary-note">Inspect each control and its observed markers; select a classification to narrow the matrix.</p></div><div><label for="runtime-filter">Filter by comparison</label><select id="runtime-filter"><option value="all">All classifications</option><option value="observed-agreement">Observed agreement</option><option value="observed-difference">Observed difference</option><option value="inconclusive">Inconclusive</option><option value="not-comparable">Not comparable</option></select></div></div>
+          <p class="micro" id="runtime-corpus"></p>
+          <div class="runtime-rows" id="runtime-rows"></div>
+          <p class="boundary-note" id="runtime-rows-count" aria-live="polite"></p>
+        </div>
+        <p class="runtime-caution"><strong>Historical build boundary.</strong> The December 27 F1R3FLY report revision <code>932fd0a</code> could not build from its locked public parser dependency. The separately pinned master lane is not an execution of that blocked revision. <a class="source-link" href="https://github.com/aixaria0/rho-verity/actions/runs/52650864720/job/162935506172" target="_blank" rel="noopener noreferrer">Inspect build record ↗</a>. A first master trial also stopped at local database initialization; it was corrected by using a fresh nonexistent store path, without changing program expectations. <a class="source-link" href="https://github.com/aixaria0/rho-verity/actions/runs/52651289577/job/162936927757" target="_blank" rel="noopener noreferrer">Inspect startup trial ↗</a></p>
+        <p class="runtime-caution">An observed agreement may include matching negative results; an inconclusive case is not a failure or a success. The displayed evidence is attributed to the pinned run and does not establish full semantic equivalence, guard conformance, cost parity or benchmark rank.</p>
+      </div>
+    </section>
+
     <section class="section method" id="method" aria-labelledby="method-title">
-      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">04</span> / METHOD &amp; BOUNDARIES</p><h2 id="method-title">Scope before certainty.</h2></div><p>One standard for every implementation. A deliberately small executable model is the start of conformance, not its conclusion.</p></div>
+      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">05</span> / METHOD &amp; BOUNDARIES</p><h2 id="method-title">Scope before certainty.</h2></div><p>One standard for every implementation. A deliberately small executable model is the start of conformance, not its conclusion.</p></div>
       <ol class="method-list">
         <li><span>01</span><div><h3>State the semantics.</h3><p>Every fixture declares a guard site, bounded reference protocol, input expression, environment and expected outcome. Unknown constructs and underspecified policies are not silently treated as false.</p></div><span class="pill local">REFERENCE</span></li>
         <li><span>02</span><div><h3>Keep evidence attributable.</h3><p>External observations retain a runtime, revision, source and limitations. Historical compatibility is separate from corrected semantics.</p></div><span class="pill reported">REPORTED</span></li>
-        <li><span>03</span><div><h3>Compare like with like.</h3><p>Future independent executions must pin both source and protocol, retain replay evidence, and compare decision, message consumption, cost and state where comparable.</p></div><span class="pill neutral">NOT TESTED</span></li>
+        <li><span>03</span><div><h3>Compare like with like.</h3><p>Independent executions must pin source and protocol. Replay, message consumption, cost and state require additional evidence beyond the closed stdout controls.</p></div><span class="pill neutral">NOT TESTED</span></li>
         <li><span>04</span><div><h3>Make the boundary falsifiable.</h3><p>Any mismatch must be minimized and reproducible. The reference model, translation and every runtime remain subject to the same scrutiny.</p></div><span class="pill neutral">RESEARCH DIRECTION</span></li>
       </ol>
       <div class="author"><img src="./assets/verity-mark.svg" width="50" height="50" alt=""><div><p class="eyebrow">CREATOR &amp; PROJECT OWNER</p><h3>Aria Fani</h3><p>Independent systems architecture · formal conformance · reproducible engineering</p></div><a class="textlink" href="https://github.com/aixaria0" target="_blank" rel="noopener noreferrer">Public profile ↗</a></div>
@@ -129,5 +152,6 @@
   <footer><span>RHO VERITY / RESEARCH PREVIEW</span><span>Claims remain scoped to evidence.</span><a href="#top">Back to top ↑</a></footer>
   <noscript><p class="empty">Enable JavaScript to run the local model and inspect the evidence atlas.</p></noscript>
   <script type="module" src="./src/ui.mjs"></script>
+  <script type="module" src="./src/runtime-ui.mjs"></script>
 </body>
 </html>

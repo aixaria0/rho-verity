@@ -14,7 +14,7 @@ semantic observation.
 - F1R3FLY: pinned public master revision `49961f44dcf23d65d7510c17d9fd5e75ffbfa149`,
   upstream standalone observer-mode CLI, fresh local store and default CLI
   protocol settings. Results do not establish parity with any other protocol
-  activation or cost-accounting profile. The historical report revision `932fd0aec4716f9008d429e1363263f3dc13ec0d` could not build: the locked parser revision was unavailable ([hosted build record](https://github.com/aixaria0/rho-verity/actions/runs/52650864720/job/162935506172)). We retain it as build-blocked, not as a negative semantic result; the newer target is a separate exact source candidate.
+  activation or cost-accounting profile. The historical report revision `932fd0aec4716f9008d429e1363263f3dc13ec0d` could not build: the locked parser revision was unavailable ([hosted build record](https://github.com/aixaria0/rho-verity/actions/runs/52650864720/job/162935506172)). We retain it as build-blocked, not as a negative semantic result; the default-branch target is a separate exact source candidate (its commit dates to December 26, before the December 27 capture fix).
 
 The branch workflow builds in disposable hosted runners with no persistent
 credentials, then executes offline using a network namespace, a non-root

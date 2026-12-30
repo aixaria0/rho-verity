@@ -32,9 +32,9 @@ These questions are especially important when comparing a historical protocol wi
 
 ## Explore the laboratory
 
-**Research preview v0.1.0:** 30 bounded reference cases, seven source-pinned upstream reports, and 20 formal decision-law declarations. The reference corpus is replayable through a digest-bound receipt; the formal gate and full runtime conformance have separate evidence requirements.
+**Research preview v0.2.0:** 30 bounded reference cases, seven source-pinned upstream reports, and 20 formal decision-law declarations. The reference corpus is replayable through a digest-bound receipt; the formal gate and full runtime conformance have separate evidence requirements.
 
-The static application presents a navigable atlas of guard cases, a bounded reference-model editor, and source-linked observations. It runs locally in the browser without a backend, account, or external runtime dependency.
+The static application presents a navigable atlas of guard cases, a bounded reference-model editor, source-linked observations and a separate real-runtime comparison matrix. It runs locally in the browser without a backend, account, or external runtime dependency.
 
 | Surface | Purpose | Evidence boundary |
 |---|---|---|
@@ -79,7 +79,7 @@ flowchart LR
     D --> F
     E --> F
     F --> G["Evidence atlas + audit"]
-    H["Independent runtime adapters\nplanned"] -.-> F
+    H["Independent runtime adapters\ncommon-subset baseline"] --> F
 ```
 
 A matching result is evidence only for the stated case and observation boundary. A disagreement prompts investigation; an unknown outcome is not counted as either a positive or negative upstream conformance verdict. A reference fixture can pass by correctly returning `undecided`.
@@ -106,6 +106,19 @@ The first corpus deliberately includes independently authored, small expressions
 
 See the [upstream evidence register](evidence/upstream.md) and [corpus guide](docs/corpus.md) for case-level distinctions.
 
+## Independently executed runtime baseline
+
+| Pinned runtime | Expected markers observed | Scope |
+|---|---:|---|
+| Rholo `54bcb4c` | 12 / 12 | Fresh in-memory runtime |
+| F1R3FLY master `49961f4` | 12 / 12 | Fresh standalone observer CLI |
+
+**24 independent local executions; 12 scoped agreements, zero differences and zero inconclusive results.** Both executed the identical 12 closed plain-Rholang programs, with independent completion witnesses. This is a common-language control baseline, not a test of native `where` guard semantics or a ranking of implementations.
+
+[Exact workflow](https://github.com/aixaria0/rho-verity/actions/runs/52651807371) · [Durable receipts and raw outputs](evidence/runtime-baseline/) · [Comparison methodology](runtime/README.md)
+
+A historical F1R3FLY source pin could not resolve its locked parser dependency, and our first master run supplied an existing empty store directory, causing startup failure before evaluation. Both are retained as separate trial records, not counted as semantic failures. No upstream source or expectation was modified.
+
 ## Research documents
 
 - [Methodology](docs/methodology.md) — claim taxonomy, equivalence boundaries, falsification protocol and release gates.
@@ -115,7 +128,7 @@ See the [upstream evidence register](evidence/upstream.md) and [corpus guide](do
 
 ## Status and scope
 
-**Initial research seed; not a comparative release.** This repository implements a finite reference model and a formal decision layer, not a complete rho-calculus, a production interpreter, a security audit of a live network, or a benchmarking endorsement. Fresh, independent executions of full Rholo/F1R3FLY runtimes are future work. Costs, payer attribution, message consumption, state roots, and historical replay do not become model-certified by appearing in the atlas.
+**Research preview with an independently executed common-language baseline.** The current repository includes finite reference semantics, checked formal decision laws and a source-pinned, isolated two-runtime experiment. It is not a complete rho-calculus, a production interpreter, a security audit of a live network, or a benchmarking endorsement. Guard-extension and translator-mediated conformance remain future work. Costs, payer attribution, message consumption, state roots, and historical replay do not become model-certified by appearing in the atlas.
 
 The project is designed for reproducible collaboration; no organization is claimed to endorse it. All observations should be interpreted under their documented assumptions.
 

@@ -1,0 +1,2 @@
+"RV_LIST_LENGTH_PASS"
+Estimated deploy cost: Cost { value: 567, operation: "subtraction" }
